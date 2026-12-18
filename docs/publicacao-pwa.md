@@ -10,6 +10,8 @@ Abra o endereço publicado e teste uma rota direta, como `/receitas/nova`. Atual
 
 ## Celular e computador
 
+Ao abrir o app, uma tela com a marca aparece enquanto a interface e os dados locais são preparados. Ela é exibida também em uma aba e desaparece assim que o banco e os dados iniciais estiverem prontos. O sistema operacional pode mostrar sua própria tela de abertura antes dessa etapa. A animação respeita a preferência de movimento reduzido.
+
 - No Android, abra o site no Chrome e procure **Instalar app** em Configurações ou no menu do navegador.
 - No iPhone ou iPad, abra no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
 - No computador, o site funciona em uma aba. Navegadores compatíveis também oferecem instalação no menu.
