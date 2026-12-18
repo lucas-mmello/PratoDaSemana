@@ -1,0 +1,60 @@
+/* Shared focus and reading styles */
+html body :focus-visible {
+  outline: 3px solid #28644e;
+  outline-offset: 3px;
+}
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 30; transform: translateY(-150%); padding: 10px 14px; border-radius: 8px; background: #fff; color: #28644e; }
+.skip-link:focus { transform: translateY(0); }
+.backup-upload:focus-within { outline: 3px solid #28644e; outline-offset: 3px; }
+.database-recovery { max-width: 440px; display: grid; justify-items: center; gap: 12px; }
+.database-recovery h1 { font: 400 26px 'Lora Variable', Georgia, serif; }
+.database-recovery p { line-height: 1.6; color: #526357; }
+.database-recovery .button-primary { display: inline-flex; align-items: center; gap: 7px; }
+.choice-dialog { max-height: min(85vh, 680px); overflow-y: auto; }
+.dash-stat-card p, .dash-muted-copy, .feature-empty, .settings-footnote,
+.meal-planning-tip, .recipe-field > span { color: #626e62; }
+.dash-stat-label, .recipe-field, .feature-form label, .settings-field,
+.meal-create-form label, .shopping-list-toolbar > label { font-size: 13px; }
+.dash-stat-card p, .dash-muted-copy, .meal-completed-note,
+.meal-no-recipes, .feature-row small, .feature-empty { font-size: 12px; }
+.recipe-field input, .recipe-field textarea, .recipe-step-row textarea,
+.feature-form input, .feature-form select, .meal-create-form input,
+.meal-create-form select, .shopping-list-toolbar input, .shopping-list-toolbar select { font-size: 14px; }
+.feature-row strong, .feature-row b, .shopping-item-label { font-size: 14px; }
+.backup-review input[type='radio'], .backup-reset input[type='text'] { accent-color: #3e7362; }
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .sidebar { width: 72px; padding: 24px 9px; align-items: center; }
+  .brand { padding: 0 0 25px; }
+  .brand-name, .sidebar-caption, .sidebar-note, .offline-pill { display: none; }
+  .side-nav, .sidebar-bottom { width: 100%; }
+  .nav-link { justify-content: center; padding: 0; position: relative; }
+  .nav-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  .main-area { margin-left: 72px; }
+  .page-content { padding-left: 24px; padding-right: 24px; }
+  .dash-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .mobile-nav { height: calc(64px + env(safe-area-inset-bottom, 0px)); padding-bottom: max(6px, env(safe-area-inset-bottom, 0px)); }
+  .mobile-nav-link { min-width: 0; flex: 1; font-size: 11px; }
+  .main-area { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .topbar-settings { display: grid; place-items: center; width: 42px; height: 42px; }
+  .recipe-field input, .recipe-field textarea, .recipe-step-row textarea,
+  .feature-form input, .feature-form select, .meal-create-form input,
+  .meal-create-form select, .shopping-list-toolbar input, .shopping-list-toolbar select { font-size: 16px; }
+  .feature-form, .shopping-list-toolbar, .meal-day-heading { min-width: 0; }
+  .feature-form label { min-width: min(140px, 100%); }
+  .shopping-list-toolbar form { min-width: 0; width: 100%; }
+  .meal-day-heading { flex-wrap: wrap; }
+  .meal-day-heading > .meal-day-actions { flex: 1 1 100%; justify-content: flex-start; }
+  .meal-add-button, .meal-complete-button, .meal-skip-button, .meal-save-actual { min-height: 36px; font-size: 12px; }
+  .backup-compare { grid-template-columns: 1fr; }
+  .choice-actions button, .feature-form button, .shopping-list-toolbar button { min-height: 40px; }
+  .dash-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-stat-card { min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

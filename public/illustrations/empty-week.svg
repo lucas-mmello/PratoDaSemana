@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="title desc">
+  <title id="title">Planejamento da semana</title><desc id="desc">Um calendário ao lado de um prato com folhas.</desc>
+  <ellipse cx="118" cy="157" rx="83" ry="9" fill="#dcebe3"/>
+  <rect x="28" y="30" width="99" height="110" rx="15" fill="#fff" stroke="#c9ddd3" stroke-width="2"/>
+  <path d="M28 49a15 15 0 0 1 15-15h69a15 15 0 0 1 15 15v12H28Z" fill="#3e7362"/>
+  <path d="M53 26v17M101 26v17" stroke="#e2a64a" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#dfebe4"><rect x="43" y="76" width="15" height="14" rx="4"/><rect x="69" y="76" width="15" height="14" rx="4"/><rect x="95" y="76" width="15" height="14" rx="4"/><rect x="43" y="101" width="15" height="14" rx="4"/><rect x="69" y="101" width="15" height="14" rx="4"/></g>
+  <rect x="95" y="101" width="15" height="14" rx="4" fill="#e2a64a"/>
+  <circle cx="165" cy="100" r="47" fill="#fff" stroke="#d6e2db" stroke-width="4"/>
+  <circle cx="165" cy="100" r="34" fill="#f6f8f3" stroke="#edf2ee" stroke-width="2"/>
+  <path d="M145 105c7-16 17-20 31-17-2 14-10 24-25 25" fill="#75a58f"/><path d="M149 113c8-8 16-13 27-17" stroke="#3e7362" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="185" cy="82" r="7" fill="#e2a64a"/><circle cx="184" cy="113" r="5" fill="#d99a58"/>
+  <path d="M209 52c9-12 17-12 25-7-6 10-13 14-24 12M213 58l12-10" fill="#76a58f"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="300" viewBox="0 0 1020 300" role="img" aria-labelledby="title desc">
+  <title id="title">Três propostas de paleta para Prato da Semana</title>
+  <desc id="desc">Colheita calma, Horta fresca e Forno e barro, cada uma com cores de fundo, superfície, texto, ação e acento.</desc>
+  <rect width="1020" height="300" rx="24" fill="#f6f4ee"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#26342d">
+    <g transform="translate(20 20)">
+      <rect width="310" height="260" rx="18" fill="#fff" stroke="#e4e2da"/>
+      <text x="20" y="34" font-size="17" font-weight="700">A · Colheita calma</text>
+      <text x="20" y="55" font-size="11" fill="#747a70">natural · acolhedora</text>
+      <rect x="20" y="76" width="270" height="75" rx="12" fill="#F7F5ED" stroke="#eceae2"/>
+      <rect x="34" y="91" width="44" height="44" rx="10" fill="#355B45"/>
+      <text x="90" y="107" font-size="13" font-weight="600">Sua semana, no seu ritmo.</text>
+      <text x="90" y="126" font-size="10" fill="#667168">Uma ideia gostosa começa aqui.</text>
+      <g transform="translate(20 174)">
+        <rect width="46" height="46" rx="10" fill="#F7F5ED" stroke="#ddd"/><rect x="55" width="46" height="46" rx="10" fill="#355B45"/><rect x="110" width="46" height="46" rx="10" fill="#26342D"/><rect x="165" width="46" height="46" rx="10" fill="#D08B5C"/><rect x="220" width="46" height="46" rx="10" fill="#E7EEE7"/>
+      </g>
+      <text x="20" y="241" font-size="9" fill="#72776f">fundo · ação · texto · acento · superfície</text>
+    </g>
+    <g transform="translate(355 20)">
+      <rect width="310" height="260" rx="18" fill="#fff" stroke="#3E7362" stroke-width="2"/>
+      <text x="20" y="34" font-size="17" font-weight="700">B · Horta fresca · escolhida</text>
+      <text x="20" y="55" font-size="11" fill="#747a70">leve · fresca · mais vibrante</text>
+      <rect x="20" y="76" width="270" height="75" rx="12" fill="#F6F8F3" stroke="#eceae2"/>
+      <rect x="34" y="91" width="44" height="44" rx="10" fill="#3E7362"/>
+      <text x="90" y="107" font-size="13" font-weight="600">Sua semana, no seu ritmo.</text>
+      <text x="90" y="126" font-size="10" fill="#667168">Uma ideia gostosa começa aqui.</text>
+      <g transform="translate(20 174)">
+        <rect width="46" height="46" rx="10" fill="#F6F8F3" stroke="#ddd"/><rect x="55" width="46" height="46" rx="10" fill="#3E7362"/><rect x="110" width="46" height="46" rx="10" fill="#24372E"/><rect x="165" width="46" height="46" rx="10" fill="#E2A64A"/><rect x="220" width="46" height="46" rx="10" fill="#DFECE1"/>
+      </g>
+      <text x="20" y="241" font-size="9" fill="#72776f">fundo · ação · texto · acento · superfície</text>
+    </g>
+    <g transform="translate(690 20)">
+      <rect width="310" height="260" rx="18" fill="#fff" stroke="#e4e2da"/>
+      <text x="20" y="34" font-size="17" font-weight="700">C · Forno e barro</text>
+      <text x="20" y="55" font-size="11" fill="#747a70">quente · artesanal · terroso</text>
+      <rect x="20" y="76" width="270" height="75" rx="12" fill="#FBF4EC" stroke="#eceae2"/>
+      <rect x="34" y="91" width="44" height="44" rx="10" fill="#8B4E3C"/>
+      <text x="90" y="107" font-size="13" font-weight="600">Sua semana, no seu ritmo.</text>
+      <text x="90" y="126" font-size="10" fill="#667168">Uma ideia gostosa começa aqui.</text>
+      <g transform="translate(20 174)">
+        <rect width="46" height="46" rx="10" fill="#FBF4EC" stroke="#ddd"/><rect x="55" width="46" height="46" rx="10" fill="#8B4E3C"/><rect x="110" width="46" height="46" rx="10" fill="#352D28"/><rect x="165" width="46" height="46" rx="10" fill="#D99A58"/><rect x="220" width="46" height="46" rx="10" fill="#F0E1D3"/>
+      </g>
+      <text x="20" y="241" font-size="9" fill="#72776f">fundo · ação · texto · acento · superfície</text>
+    </g>
+  </g>
+</svg>

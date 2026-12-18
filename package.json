@@ -1,0 +1,44 @@
+{
+  "name": "prato-da-semana",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "preview": "vite preview",
+    "migration:make": "node scripts/generate-migration.mjs",
+    "manual:capturar": "node --experimental-websocket scripts/capture-manual.mjs",
+    "pwa:verificar": "node --experimental-websocket scripts/check-pwa.mjs",
+    "pwa:atualizacao": "node --experimental-websocket scripts/check-pwa.mjs --update",
+    "layout:verificar": "node --experimental-websocket scripts/check-pwa.mjs --layout"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/lora": "^5.3.1",
+    "dexie": "^4.0.11",
+    "fflate": "^0.8.4",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.0.3",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "fake-indexeddb": "^6.0.0",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7",
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^4.1.12"
+  }
+}

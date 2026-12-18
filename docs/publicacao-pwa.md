@@ -1,0 +1,43 @@
+# Publicação e instalação
+
+O Prato da Semana funciona no navegador e pode ser instalado como aplicativo web. O manifesto define o nome, os ícones e a janela independente. O service worker guarda os arquivos da interface para uso offline após a primeira abertura e conclusão da instalação do cache.
+
+## Vercel
+
+Importe o repositório na Vercel e selecione o projeto Vite. O arquivo `vercel.json` define `npm run build`, a saída `dist` e o retorno de `index.html` para as rotas do app. A instalação usa HTTPS no endereço publicado. Consulte [Vite na Vercel](https://vercel.com/docs/frameworks/frontend/vite).
+
+Abra o endereço publicado e teste uma rota direta, como `/receitas/nova`. Atualizações são disponibilizadas pelo service worker quando o navegador busca a nova versão. Uma aba já aberta pode precisar ser reaberta para usar os arquivos novos.
+
+## Celular e computador
+
+- No Android, abra o site no Chrome e procure **Instalar app** em Configurações ou no menu do navegador.
+- No iPhone ou iPad, abra no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
+- No computador, o site funciona em uma aba. Navegadores compatíveis também oferecem instalação no menu.
+
+O navegador decide quando disponibilizar o botão de instalação. Veja [instalação de PWA](https://web.dev/learn/pwa/installation) e [Web Apps no WebKit](https://webkit.org/blog/17333/).
+
+## Dados e uso offline
+
+### Usar pelo endereço da Vercel
+
+Ao abrir o endereço, o navegador executa o app e grava os registros no IndexedDB do próprio dispositivo. O service worker guarda os arquivos da interface em Cache Storage para permitir acesso offline após a primeira visita concluída. A Vercel entrega os arquivos publicados. O projeto atual não envia receitas, fotos ou planejamento a um banco na Vercel.
+
+O armazenamento é separado por origem (protocolo, domínio e porta) e pelo contexto do navegador. Por exemplo, um endereço de prévia da Vercel e o domínio de produção podem ter bases diferentes. Outro celular, navegador ou perfil pode ter seus próprios dados. A instalação não cria sincronização. Algumas plataformas podem separar o app instalado da aba.
+
+Em **Configurações → Armazenamento do navegador**, é possível consultar a estimativa de uso da origem e solicitar persistência quando a API estiver disponível. A decisão cabe ao navegador. Mesmo com persistência, limpar os dados do site ou apagar o perfil pode excluir os registros. O espaço e a política de remoção variam por navegador. Faça backups ZIP regularmente. Veja [cotas e remoção no MDN](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria).
+
+Receitas, imagens, planejamento e listas são armazenados no IndexedDB do dispositivo e da origem. Publicar na Vercel disponibiliza os arquivos do app. A sincronização entre dispositivos não está implementada. Use **Configurações → Backup e dados locais** para exportar um ZIP e importá-lo em outro dispositivo. O navegador pode separar o armazenamento do app instalado e do navegador, dependendo da plataforma.
+
+Depois da primeira abertura online e da ativação do service worker, as telas e os dados locais podem funcionar offline. Limpar dados do site ou a remoção de armazenamento pelo navegador pode apagar os registros locais. Guarde cópias dos backups. Veja [armazenamento no navegador](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Client-side_storage).
+
+## Verificação local
+
+```sh
+npm run build
+npm run pwa:verificar
+npm run pwa:atualizacao
+```
+
+O comando `pwa:verificar` abre o Chrome em um perfil temporário, verifica o cache e o banco local, encerra o servidor de prévia e abre uma rota direta. Requer Chrome instalado. Configure `CHROME_PATH` se o executável estiver em outro local. A instalação em celulares reais ainda precisa ser validada em Android e iOS.
+
+O comando `pwa:atualizacao` simula uma mudança no service worker, verifica sua ativação e confirma a disponibilidade dos dados locais após a atualização.

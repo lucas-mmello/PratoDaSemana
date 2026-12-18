@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="title desc">
+  <title id="title">Caderno de receitas</title><desc id="desc">Um livro aberto com uma folha e um tomate ilustrados.</desc>
+  <ellipse cx="120" cy="153" rx="85" ry="9" fill="#dcebe3"/>
+  <path d="M35 56c26-8 51-5 78 8v75c-25-13-51-16-78-8z" fill="#fff" stroke="#c9ddd3" stroke-width="2"/>
+  <path d="M205 56c-26-8-51-5-78 8v75c25-13 51-16 78-8z" fill="#fff" stroke="#c9ddd3" stroke-width="2"/>
+  <path d="M120 64v76" stroke="#e2a64a" stroke-width="3"/>
+  <path d="M52 78h43M52 91h49M52 104h34M150 78h39M150 91h45M150 104h28" stroke="#dcebe3" stroke-width="4" stroke-linecap="round"/>
+  <path d="M74 47c1-17 12-27 30-30 1 18-7 31-23 34" fill="#76a58f"/><path d="M78 49c7-10 13-16 23-22" stroke="#3e7362" stroke-width="2" fill="none"/>
+  <circle cx="172" cy="120" r="14" fill="#e2a64a"/><path d="M171 106c2-8 7-12 14-12-1 8-5 13-13 14" fill="#3e7362"/>
+</svg>

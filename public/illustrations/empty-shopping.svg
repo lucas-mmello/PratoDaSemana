@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="title desc">
+  <title id="title">Cesta de compras</title><desc id="desc">Uma cesta com folhas e legumes frescos.</desc>
+  <ellipse cx="120" cy="153" rx="82" ry="9" fill="#dcebe3"/>
+  <path d="M62 77h116l-12 68H75z" fill="#dfebe4" stroke="#3e7362" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m82 77 7 68m28-68v68m28-68-5 68" stroke="#b9d5c8" stroke-width="3"/>
+  <path d="M82 77c7-29 20-42 39-43 19 1 32 14 39 43" fill="none" stroke="#3e7362" stroke-width="5" stroke-linecap="round"/>
+  <path d="M101 71c-12-20-7-34 7-42 9 16 9 29-4 43" fill="#78a68f"/><path d="M120 67c-3-24 7-36 24-39 3 20-3 32-21 41" fill="#3e7362"/>
+  <path d="M142 75c8-17 20-21 33-14-8 15-18 21-34 18" fill="#77a58d"/>
+  <path d="M91 78c3-14 11-20 24-19-2 14-9 21-24 22" fill="#e2a64a"/>
+  <circle cx="145" cy="95" r="12" fill="#e2a64a"/><circle cx="111" cy="109" r="11" fill="#d99a58"/>
+  <path d="M151 85c2-7 7-10 13-10-1 7-5 11-12 12" fill="#3e7362"/>
+</svg>
