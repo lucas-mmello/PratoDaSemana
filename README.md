@@ -31,6 +31,8 @@ Migrations do IndexedDB são somente `up`: se um upgrade falha, a transação ab
 
 ## Documentação
 
+- [CI/CD com GitHub Actions e Vercel](docs/ci-cd.md): validações, secrets e proteção da branch.
+
 - [Publicação e instalação PWA](docs/publicacao-pwa.md): Vercel, uso offline e dados locais.
 - [Backup e restauração](docs/backup.md): formato ZIP, conflitos e limites.
 - [Manual de uso ilustrado](docs/manual/README.md): telas reais e instruções para cada fluxo.

@@ -52,5 +52,11 @@ jobs:
           test -n "$VERCEL_TOKEN" || { echo 'Missing VERCEL_TOKEN'; exit 1; }
           test -n "$VERCEL_ORG_ID" || { echo 'Missing VERCEL_ORG_ID'; exit 1; }
           test -n "$VERCEL_PROJECT_ID" || { echo 'Missing VERCEL_PROJECT_ID'; exit 1; }
+      - name: Check current master revision
+        id: revision
+        run: |
+          current=$(git ls-remote origin refs/heads/master | cut -f1)
+          if [ "$current" = "$GITHUB_SHA" ]; then echo 'current=true' >> "$GITHUB_OUTPUT"; else echo 'current=false' >> "$GITHUB_OUTPUT"; fi
       - name: Deploy validated commit to production
+        if: steps.revision.outputs.current == 'true'
         run: npx --yes vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN"
