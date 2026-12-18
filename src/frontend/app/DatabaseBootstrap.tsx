@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AlertCircle, RefreshCw } from 'lucide-react'
 import { db } from '@backend/database/db'
 import { DatabaseSeeder } from '@backend/database/seeders/DatabaseSeeder'
+import { AppStartupScreen } from './AppStartupScreen'
 
 export function databaseErrorMessage(error: unknown): string {
   const name = typeof error === 'object' && error !== null && 'name' in error ? String(error.name) : ''
@@ -35,9 +36,10 @@ export function DatabaseBootstrap({ children }: { children: React.ReactNode }) {
     db.close(); setWaiting(false); setMessage(''); setState('loading'); setAttempt((value) => value + 1)
   }
   if (state === 'ready') return children
+  if (state === 'loading') return <AppStartupScreen waiting={waiting} />
   return <main className="database-startup">
-    {state === 'loading' ? <div role="status"><p>Preparando seus dados…</p>{waiting && <p>O banco está demorando para abrir. Feche outras abas do app para continuar.</p>}</div> : <section className="database-recovery" role="alert">
+    <section className="database-recovery" role="alert">
       <AlertCircle size={24} /><h1>Não foi possível abrir o app</h1><p>{message}</p><button className="button-primary" onClick={retry}><RefreshCw size={16} /> Tentar novamente</button>
-    </section>}
+    </section>
   </main>
 }

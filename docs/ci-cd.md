@@ -17,3 +17,7 @@ Somente um push em `master` com `verify` concluído com sucesso pode executar `d
 Se os secrets estiverem ausentes, o deploy falha explicitamente. O endereço de produção e o resultado do deploy ficam disponíveis nos logs da CLI. A proteção da branch depende da configuração do GitHub.
 
 Consulte [configuração Git da Vercel](https://vercel.com/docs/project-configuration/git-configuration) e [CLI em fluxos personalizados](https://vercel.com/docs/cli/global-options).
+
+## Importar proteção da master
+
+Em **Settings → Rules → Rulesets → New ruleset → Import a ruleset**, selecione [ruleset-master.json](github/ruleset-master.json). Revise a configuração e salve. O arquivo exige PR e o check `verify`, com zero aprovações obrigatórias, e bloqueia exclusão e force push. Execute o workflow pelo menos uma vez para que o check exista. Após importar, confira o nome do check na interface do GitHub.

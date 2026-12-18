@@ -23,6 +23,19 @@ describe('accessible dialog', () => {
 })
 
 describe('database recovery', () => {
+  it('shows the branded startup screen until the database and seeders finish', async () => {
+    let finishSeed!: () => void
+    database.open.mockResolvedValueOnce(undefined)
+    database.seed.mockReturnValueOnce(new Promise<void>((resolve) => { finishSeed = resolve }))
+    render(<DatabaseBootstrap><h1>Início</h1></DatabaseBootstrap>)
+    expect(screen.getByRole('status').textContent).toContain('Preparando o app')
+    expect(screen.queryByRole('heading', { name: 'Início' })).toBeNull()
+    await vi.waitFor(() => expect(database.seed).toHaveBeenCalled())
+    finishSeed()
+    expect(await screen.findByRole('heading', { name: 'Início' })).toBeTruthy()
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+
   it('offers a retry and opens the app after recovery', async () => {
     database.open.mockRejectedValueOnce({ name: 'QuotaExceededError' }).mockResolvedValueOnce(undefined)
     database.seed.mockResolvedValue(undefined)

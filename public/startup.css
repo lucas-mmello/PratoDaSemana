@@ -1,0 +1,21 @@
+.app-startup {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: #f6f8f3;
+  color: #24483b;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body:has(.app-startup) { margin: 0; }
+.startup-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.startup-logo { display: block; width: 88px; height: 88px; }
+.startup-title { margin: 20px 0 22px; font-size: 1.65rem; font-weight: 700; letter-spacing: -0.04em; }
+.startup-spinner { width: 28px; height: 28px; box-sizing: border-box; border: 3px solid #d5e2d9; border-top-color: #3e7362; border-radius: 50%; animation: startup-spin 850ms linear infinite; }
+.startup-caption { margin: 12px 0 0; color: #466356; font-size: 0.95rem; }
+.startup-waiting { max-width: 30rem; margin: 12px 0 0; color: #466356; font-size: 0.9rem; }
+@keyframes startup-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .startup-spinner { animation: none; } }
