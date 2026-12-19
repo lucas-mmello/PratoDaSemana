@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+skinparam backgroundColor #F6F8F3
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #3E7362
+actor "Pessoa usuária" as User
+rectangle "Prato da Semana" {
+  usecase "Gerenciar receitas" as Recipes
+  usecase "Gerenciar ingredientes" as Ingredients
+  usecase "Planejar refeições" as Plan
+  usecase "Registrar consumo" as Consume
+  usecase "Consultar dashboard" as Dashboard
+  usecase "Gerenciar despensa" as Pantry
+  usecase "Gerenciar listas de compras" as Shopping
+  usecase "Exportar e restaurar backup" as Backup
+  usecase "Configurar preferências" as Settings
+}
+User -- Recipes
+User -- Ingredients
+User -- Plan
+User -- Consume
+User -- Dashboard
+User -- Pantry
+User -- Shopping
+User -- Backup
+User -- Settings
+@enduml

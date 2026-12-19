@@ -40,7 +40,7 @@ export function StorageSection() {
     {status?.supported && <>
       {status.usage !== undefined && <p>Uso estimado do site{status.quota !== undefined ? ` · ${formatBytes(status.usage)} de ${formatBytes(status.quota)}` : ` · ${formatBytes(status.usage)}`}</p>}
       <p className="settings-footnote">{status.persistent === true ? 'Armazenamento persistente autorizado.' : status.persistent === false ? 'O navegador pode remover dados locais quando faltar espaço.' : 'O estado de persistência não está disponível.'} Guarde backups para recuperar seus dados.</p>
-      {status.persistent !== true && status.canRequestPersistence && <button type="button" className="button-primary" disabled={busy} onClick={() => void requestPersistence()}>Solicitar persistência</button>}
+      {status.persistent !== true && status.canRequestPersistence && <div className="storage-actions"><button type="button" className="button-primary" disabled={busy} onClick={() => void requestPersistence()}>Solicitar persistência</button></div>}
     </>}
     {message && <p role="status">{message}</p>}
   </section>
