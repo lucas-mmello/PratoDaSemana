@@ -87,6 +87,8 @@ O navegador mantém os dados por origem e contexto de armazenamento. A aplicaç�
 
 ## Documentos relacionados
 
+- [Diagramas UML](uml/README.md): casos de uso, classes e sequências dos fluxos principais.
+
 - [Modelo de dados](data-model.md): entidades, campos, chaves, índices e regras.
 - [Guia do banco local](database-guide.md): como criar e evoluir tabelas, campos, migrations e seeders.
 - [Registro de decisões](decisions.md): escolhas aceitas, propostas e pendências.

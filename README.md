@@ -1,50 +1,80 @@
+<p align="center">
+  <img src="docs/assets/prato-da-semana.svg" alt="Prato da Semana — receitas, refeições e compras" width="900" />
+</p>
+
 # Prato da Semana
 
-Aplicação web mobile-first para organizar receitas, refeições, despensa e compras. Os dados ficam no dispositivo, sem backend ou autenticação.
+Aplicativo web para planejar refeições, organizar receitas e acompanhar a despensa e as compras. Funciona no navegador e pode ser instalado como PWA. Os dados são armazenados no dispositivo.
 
-## Desenvolvimento
+**Tecnologias** · React · TypeScript · Vite · Dexie · IndexedDB · Vitest · GitHub Actions · Vercel
+
+## Visão do produto
+
+![Dashboard com indicadores e gráficos de refeições](docs/manual/imagens/painel.png)
+
+O painel reúne refeições planejadas e realizadas, aderência, porções e receitas mais preparadas. Os filtros permitem analisar períodos diferentes.
+
+| Receitas | Planejamento |
+| --- | --- |
+| ![Catálogo de receitas](docs/manual/imagens/receitas.png) | ![Planejamento semanal](docs/manual/imagens/planejamento.png) |
+| Despensa | Compras |
+| ![Controle de despensa](docs/manual/imagens/despensa.png) | ![Listas de compras](docs/manual/imagens/compras.png) |
+
+[Abrir o manual ilustrado](docs/manual/README.md)
+
+## Funcionalidades
+
+- Cadastro de receitas com ingredientes, etapas e fotos otimizadas.
+- Planejamento por data e categoria, registro do consumo e histórico.
+- Catálogo de ingredientes, marcas e sinônimos.
+- Despensa com consolidação de quantidades e listas de compras por período.
+- Backup e restauração ZIP com revisão de conflitos.
+- Interface responsiva, cache offline e instalação como PWA.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+  UI[React] --> S[Serviços e controllers]
+  S --> R[Repositórios Dexie]
+  R --> DB[(IndexedDB local)]
+  V[Vercel] --> UI
+  SW[Service worker] --> C[Cache da interface]
+```
+
+O código de dados e regras roda no navegador. A Vercel publica a interface. A sincronização automática entre dispositivos ainda não está disponível. O backup ZIP permite transferir os dados manualmente.
+
+## Executar localmente
 
 Requer Node.js 20.11 ou superior.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-Todos os arquivos de migration ficam diretamente em `src/backend/database/migrations/`, sem subpastas. Cada arquivo deve representar uma ação: criar uma tabela, alterar os índices de uma tabela ou transformar dados de uma tabela. O comando cria o arquivo direcionado à tabela, atribui a próxima versão Dexie e o registra no índice:
+Para validar a entrega
 
 ```sh
-npm run migration:make -- pantryItems add_expiry_index
+npm test
+npm run build
 ```
 
-Em `schemaChanges`, declare apenas essa tabela; use `null` para removê-la. Ao alterar índices, repita a definição completa da tabela, porque índices omitidos nela são removidos. Para várias tabelas ou ações, gere arquivos separados. IndexedDB não tem colunas declaradas como SQL: novos campos no objeto podem ser escritos sem mudar o schema; use `.upgrade()` para preencher dados antigos ou `schemaChanges` quando adicionar/remover tabela ou índice.
-
-Migrations do IndexedDB são somente `up`: se um upgrade falha, a transação aborta e a abertura do banco falha; não existe um `down` geral que recupere com segurança dados ou stores removidos. Para corrigir mudanças já distribuídas, crie outra migration. Seeders idempotentes rodam depois de `db.open()`, portanto depois da aplicação das migrations.
-
-## Arquitetura
-
-- React + TypeScript + Vite para a aplicação.
-- Dexie sobre IndexedDB para persistência local, com schema versionado.
-- Camadas separadas em `src/frontend` e `src/backend`; o backend é local ao navegador, sem servidor remoto.
-- Models por entidade, classe base abstrata `Model`, contratos de repository, serviços orientados a objetos e controllers somente para fluxos que precisem de coordenação.
-- PWA com precache do app para carregamento offline após a primeira visita.
+Os comandos de verificação da PWA e dos layouts usam Chrome instalado. Veja a [estratégia de testes](docs/testing.md).
 
 ## Documentação
 
-- [CI/CD com GitHub Actions e Vercel](docs/ci-cd.md): validações, secrets e proteção da branch.
-
-- [Publicação e instalação PWA](docs/publicacao-pwa.md): Vercel, uso offline e dados locais.
-- [Backup e restauração](docs/backup.md): formato ZIP, conflitos e limites.
-- [Manual de uso ilustrado](docs/manual/README.md): telas reais e instruções para cada fluxo.
-- [Arquitetura](docs/architecture.md): módulos e dependências.
-- [Guia do banco local](docs/database-guide.md): tabelas, campos, índices, migrations, seeders e ordem de abertura.
-- [Estratégia de testes](docs/testing.md): comandos, camadas e cobertura atual/próxima.
-- [Modelo de dados](docs/data-model.md): tabelas, UUIDs, relações, índices e regras.
-- [Decisões (ADRs)](docs/decisions.md): decisões aceitas, propostas e pendências.
-- [Roadmap](docs/roadmap.md): entregas por etapa.
-- [Direção visual e UX](docs/ui-ux.md): padrões visuais e escolha da paleta B.
-- [Proposta de dashboard](docs/dashboard-proposal.md): indicadores, gráficos, filtros e regras de contagem.
-
-## Estado do projeto
-
-Estrutura local-first em evolução. A paleta B, as fontes Inter/Lora e ilustrações SVG próprias estão no app.
+| Documento | Conteúdo |
+| --- | --- |
+| [Histórico do projeto](docs/historico-projeto.md) | Entregas e decisões resumidas |
+| [Arquitetura](docs/architecture.md) | Camadas e fluxo de dados |
+| [Diagramas UML](docs/uml/README.md) | Casos de uso, classes e sequências |
+| [Modelo de dados](docs/data-model.md) | Entidades e relações |
+| [Guia do banco](docs/database-guide.md) | Migrations, campos e seeders |
+| [Decisões técnicas](docs/decisions.md) | ADRs e justificativas |
+| [CI/CD](docs/ci-cd.md) | Testes e publicação na Vercel |
+| [PWA](docs/publicacao-pwa.md) | Instalação e armazenamento |
+| [Backup](docs/backup.md) | Exportação e restauração |
+| [Roadmap](docs/roadmap.md) | Etapas e pendências |
+| [Direção visual](docs/ui-ux.md) | Paleta, tipografia e ícones |
+| [Dashboard](docs/dashboard-proposal.md) | Indicadores e regras |

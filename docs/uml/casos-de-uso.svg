@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" role="img" aria-labelledby="title desc">
+  <title id="title">Casos de uso do Prato da Semana</title>
+  <desc id="desc">A pessoa usuária gerencia receitas, ingredientes, refeições, despensa e compras, consulta o dashboard, usa backups e configura preferências.</desc>
+  <rect width="800" height="650" rx="16" fill="#f6f8f3"/>
+  <rect x="205" y="18" width="575" height="614" rx="10" fill="#fff" stroke="#91ad9b" stroke-width="2"/>
+  <text x="492" y="46" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#24483b">Prato da Semana</text>
+  <g stroke="#779284" stroke-width="1.5" fill="none">
+    <path d="M122 321 L272 88 M122 321 L272 147 M122 321 L272 206 M122 321 L272 265 M122 321 L272 324 M122 321 L272 383 M122 321 L272 442 M122 321 L272 501 M122 321 L272 560"/>
+  </g>
+  <g stroke="#3e7362" stroke-width="3" fill="none" stroke-linecap="round">
+    <circle cx="91" cy="281" r="16" fill="#fff"/><path d="M91 297v40 M60 321h62 M91 337l-24 31 M91 337l24 31"/>
+  </g>
+  <text x="91" y="395" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#24483b">Pessoa usuária</text>
+  <g fill="#e8f1e8" stroke="#3e7362" stroke-width="1.7">
+    <ellipse cx="510" cy="88" rx="238" ry="23"/><ellipse cx="510" cy="147" rx="238" ry="23"/>
+    <ellipse cx="510" cy="206" rx="238" ry="23"/><ellipse cx="510" cy="265" rx="238" ry="23"/>
+    <ellipse cx="510" cy="324" rx="238" ry="23"/><ellipse cx="510" cy="383" rx="238" ry="23"/>
+    <ellipse cx="510" cy="442" rx="238" ry="23"/><ellipse cx="510" cy="501" rx="238" ry="23"/>
+    <ellipse cx="510" cy="560" rx="238" ry="23"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#24483b">
+    <text x="510" y="94">Gerenciar receitas</text><text x="510" y="153">Gerenciar ingredientes</text>
+    <text x="510" y="212">Planejar refeições</text><text x="510" y="271">Registrar consumo</text>
+    <text x="510" y="330">Consultar dashboard</text><text x="510" y="389">Gerenciar despensa</text>
+    <text x="510" y="448">Gerenciar listas de compras</text><text x="510" y="507">Exportar e restaurar backup</text>
+    <text x="510" y="566">Configurar preferências</text>
+  </g>
+</svg>

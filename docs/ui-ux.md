@@ -35,7 +35,8 @@ Interface mobile-first com sensação de app pessoal de cozinha: acolhedora, sim
 
 - **Escolha aplicada:** **Inter** para interface e **Lora** para títulos editoriais.
 - Arquivos WOFF2 latinos estão empacotados no app e incluídos no cache offline; não há fonte em CDN.
-- Hierarquia sugerida: títulos de seção 24–32 px; corpo 15–16 px; metadados 12–13 px; evitar texto essencial abaixo de 12 px.
+- Hierarquia de leitura: corpo e rótulos próximos de 15–16 px, textos auxiliares geralmente em 14 px e títulos com Lora. Rótulos de gráficos e navegação compacta podem usar 12–13 px.
+- Ações principais usam altura mínima de 44 px. Mantenha espaço entre explicações e botões e verifique a leitura em larguras pequenas.
 
 ## Ícones
 

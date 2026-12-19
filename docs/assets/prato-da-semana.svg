@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" role="img" aria-labelledby="title desc">
+  <title id="title">Prato da Semana</title>
+  <desc id="desc">Ilustração de um prato com verduras e legumes sobre uma mesa verde.</desc>
+  <rect width="1000" height="280" rx="24" fill="#e3eee4"/>
+  <path d="M0 232 Q230 180 465 239 T1000 210 V280 H0Z" fill="#d2e4d5"/>
+  <g fill="#315d4c" font-family="Georgia, serif">
+    <text x="54" y="112" font-size="48" font-weight="bold">Prato da Semana</text>
+    <text x="56" y="153" font-family="Arial, sans-serif" font-size="20">Receitas, refeições e compras em um só lugar.</text>
+  </g>
+  <g transform="translate(782 140)">
+    <circle r="111" fill="#b8d1be"/>
+    <circle r="103" fill="#fbfaf2" stroke="#759d85" stroke-width="3"/>
+    <circle r="82" fill="#e8efdf" stroke="#a5bba7" stroke-width="2"/>
+    <g fill="#568367" stroke="#39654d" stroke-width="2">
+      <ellipse cx="-35" cy="-35" rx="16" ry="32" transform="rotate(-40 -35 -35)"/>
+      <ellipse cx="-9" cy="-40" rx="14" ry="29" transform="rotate(24 -9 -40)"/>
+      <ellipse cx="-47" cy="-8" rx="15" ry="28" transform="rotate(-65 -47 -8)"/>
+    </g>
+    <g fill="#d89845" stroke="#b97936" stroke-width="2">
+      <circle cx="30" cy="-30" r="14"/><circle cx="50" cy="-7" r="12"/><circle cx="23" cy="0" r="13"/>
+    </g>
+    <g fill="#b45c46" stroke="#944b39" stroke-width="2">
+      <circle cx="-38" cy="31" r="13"/><circle cx="-13" cy="47" r="12"/><circle cx="-10" cy="21" r="12"/>
+    </g>
+    <g fill="#c6a970"><ellipse cx="32" cy="34" rx="24" ry="15" transform="rotate(-25 32 34)"/><ellipse cx="14" cy="55" rx="17" ry="10"/></g>
+  </g>
+  <g stroke="#628873" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M653 67v145 M643 67v30q10 12 20 0V67 M915 67v145 M915 67q-14 15-14 40h14"/>
+  </g>
+</svg>
