@@ -31,6 +31,12 @@ Este registro resume a evolução do Prato da Semana para quem deseja conhecer a
 - **Entrega** — README com capturas, histórico resumido, diagramas UML e revisão de tamanhos de texto e espaçamentos.
 - **Decisão** — Manter a identidade visual e priorizar leitura de informações e uso dos controles em telas pequenas.
 
+## Compartilhamento pelo WhatsApp
+
+- **Entrega** — Cadastro local de contatos, seleção de período e prévia editável do cardápio com receitas opcionais.
+- **Decisão** — Abrir a conversa por Click to Chat para confirmação do envio. [Guia](compartilhamento-whatsapp.md) e [ADR-022](decisions.md).
+- **Ampliação** — Listas de compras também podem ser copiadas ou compartilhadas com contatos salvos.
+
 ## Como registrar novas entregas
 
 Adicione uma seção curta ao final com a data ou versão, o que mudou, a decisão principal e links para os detalhes. Registre mudanças de arquitetura nos ADRs e pendências no roadmap. Atualize este histórico junto da entrega correspondente.

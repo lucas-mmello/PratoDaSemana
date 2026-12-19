@@ -90,3 +90,36 @@ sequenceDiagram
 ```
 
 Na mesclagem, o serviço confere os conflitos novamente antes de gravar. A substituição exige confirmação escrita na interface.
+
+## Compartilhar cardápio ou lista
+
+```mermaid
+sequenceDiagram
+  actor U as Pessoa usuária
+  participant UI as Tela de compartilhamento
+  participant C as WhatsAppContactService
+  participant R as Preferências locais
+  participant M as MealMenuMessageService
+  participant W as WhatsApp
+  UI->>C: list()
+  C->>R: get(whatsappContacts)
+  R-->>C: Preferência local
+  C-->>UI: Contatos locais
+  alt Cardápio
+    U->>UI: Escolher período e opções
+    UI->>M: prepare(início, fim, incluir receitas)
+    M-->>UI: Texto do cardápio
+  else Lista de compras
+    UI->>UI: formatShoppingList(itens)
+    opt Copiar lista
+      U->>UI: Copiar texto
+      UI->>UI: Clipboard API ou seleção manual
+    end
+  end
+  U->>UI: Revisar texto e escolher contato
+  U->>UI: Abrir no WhatsApp
+  UI->>W: Abrir link wa.me com número e texto
+  U->>W: Confirmar envio
+```
+
+O texto da lista pode incluir itens comprados por escolha da pessoa. O WhatsApp recebe número e texto quando o link é aberto.

@@ -25,6 +25,9 @@ Ao salvar uma receita, a tela consulta a preferência e `RecipeController` coord
 - **shopping:** listas manuais, geração por período, desconto da despensa e revisão de conflitos.
 - **dashboard:** resumos e análises derivados do planejamento e do histórico.
 - **settings:** preferências, backup, restauração e limpeza confirmada.
+- **whatsapp:** contatos locais, preparação de cardápios, formatação de listas e links Click to Chat. A área de transferência é usada pela interface de compras.
+
+O compartilhamento prepara texto no dispositivo. Ao abrir o link `wa.me`, o navegador encaminha número e mensagem ao WhatsApp. A pessoa confirma o envio na conversa. Os contatos são armazenados na tabela de preferências e acompanham o backup ZIP. Consulte o [guia de compartilhamento](compartilhamento-whatsapp.md).
 
 O catálogo de ingredientes fica em `/ingredientes`, acessível pelo catálogo de receitas. Ao preencher ingredientes de uma receita, sugestões do catálogo permitem salvar a referência `ingredientId`; nomes livres continuam aceitos.
 

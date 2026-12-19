@@ -201,6 +201,7 @@ erDiagram
 - **Chave:** nome fixo de configuração `key`, não UUID.
 - **Preferência inicial:** `plannedRecipeEditBehavior: 'ask'`, definida em `defaultPreferences.ts`.
 - **Opções propostas:** perguntar (`ask`), atualizar planejamentos futuros automaticamente (`update-future`) ou preservar snapshots existentes (`keep-snapshot`).
+- **Contatos:** `whatsappContacts` armazena uma lista de objetos com `id`, `name`, `countryCode`, `areaCode` e `number`. O serviço valida os dados e os inclui no backup pela tabela `preferences`.
 - **Campos:** valor local validado por preferência e data de atualização.
 - Preferências só serão adicionadas quando uma regra de personalização estiver definida; não guardar configurações arbitrárias sem schema.
 

@@ -6,6 +6,7 @@ import '@frontend/fonts.css'
 import '@frontend/styles.css'
 import '@frontend/accessibility.css'
 import '@frontend/readability.css'
+import '@frontend/whatsapp.css'
 import { DatabaseBootstrap } from '@frontend/app/DatabaseBootstrap'
 
 const rootElement = document.getElementById('root')

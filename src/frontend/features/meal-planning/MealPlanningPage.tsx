@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { CalendarDays, Check, ChevronLeft, ChevronRight, Circle, Plus, SkipForward, Trash2 } from 'lucide-react'
 import type { MealCategoryDefinition, MealPlan, Recipe } from '@backend/models'
 import { mealCategoryService } from '@backend/services/meal-planning/mealCategoryService'
@@ -130,6 +131,7 @@ export function MealPlanningPage() {
       <div><div className="eyebrow"><span className="eyebrow-line" /> SUA SEMANA</div><h1>Planejamento<em>.</em></h1><p>Escolha os dias e as refeições que quer organizar. Você pode repetir categorias no mesmo dia.</p></div>
       <div className="week-controls"><button type="button" aria-label="Semana anterior" onClick={() => setWeekStart((date) => addDays(date, -7))}><ChevronLeft size={18} /></button><span><CalendarDays size={15} />{formatRange(weekStart, weekEnd)}</span><button type="button" aria-label="Próxima semana" onClick={() => setWeekStart((date) => addDays(date, 7))}><ChevronRight size={18} /></button><button type="button" className="week-today" onClick={() => setWeekStart(mondayOf(new Date()))}>Hoje</button></div>
     </header>
+    <Link className="button-primary share-planning-link" to="/compartilhar-cardapio">Compartilhar cardápio no WhatsApp</Link>
 
     {notice && <div className="meal-planning-notice" role="status"><Check size={16} />{notice}</div>}
     {error && <div className="recipe-form-error" role="alert">{error}<button type="button" onClick={() => { setLoading(true); void refresh() }}>Tentar novamente</button></div>}

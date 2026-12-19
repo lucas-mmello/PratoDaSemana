@@ -132,3 +132,35 @@ classDiagram
 ```
 
 O repositório Dexie grava receita e imagem na mesma transação. A atualização dos planos futuros ocorre depois da gravação da receita.
+
+## Compartilhamento
+
+```mermaid
+classDiagram
+  class WhatsAppContactService {
+    +list()
+    +save(draft)
+    +remove(id)
+  }
+  class PreferenceRepositoryContract {
+    <<interface>>
+    +get(key)
+    +save(preference)
+  }
+  class DexiePreferenceRepository
+  class MealMenuMessageService {
+    +prepare(start, end, includeRecipes)
+  }
+  class MealPlanService {
+    +listRange(start, end)
+  }
+  class RecipeService {
+    +findById(id)
+  }
+  WhatsAppContactService --> PreferenceRepositoryContract
+  DexiePreferenceRepository ..|> PreferenceRepositoryContract
+  MealMenuMessageService --> MealPlanService
+  MealMenuMessageService --> RecipeService
+```
+
+`formatShoppingList` transforma os itens em texto na interface de compras. O link `wa.me` é construído com `whatsAppUrl` a partir do contato e do texto revisado.

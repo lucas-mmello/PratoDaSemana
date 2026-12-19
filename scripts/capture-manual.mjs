@@ -61,6 +61,24 @@ try {
     return true;
   })()`)
   const output = join('docs', 'manual', 'imagens'); await mkdir(output, { recursive: true })
+  if (process.argv.includes('--sharing')) {
+    await evaluate(`(async () => {
+      const { whatsAppContactService } = await import('/src/backend/services/whatsapp/whatsAppContactService.ts');
+      await whatsAppContactService.save({ name: 'Contato de exemplo', countryCode: '1', areaCode: '202', number: '5550100' });
+    })()`)
+    await navigate('/compras', 'Lista de compras')
+    await until(() => evaluate("Boolean(document.querySelector('details.shopping-share'))"), 'lista de compras')
+    await evaluate("document.querySelector('details.shopping-share').open = true")
+    await until(() => evaluate("Boolean(document.querySelector('.shopping-share-content textarea') && [...document.querySelectorAll('.shopping-share-content option')].some(o => o.textContent.includes('Contato de exemplo')))"), 'prévia de compartilhamento')
+    await evaluate("document.querySelector('details.shopping-share').scrollIntoView({block:'center'})")
+    await delay(500)
+    let shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })
+    await writeFile(join(output, 'compras-compartilhar.png'), Buffer.from(shot.data, 'base64'))
+    await navigate('/compartilhar-cardapio', 'Cardápio no WhatsApp')
+    shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })
+    await writeFile(join(output, 'cardapio-compartilhar.png'), Buffer.from(shot.data, 'base64'))
+    process.stdout.write('Capturas de compartilhamento salvas.\n')
+  } else {
   for (const [name, path, title] of [
     ['painel', '/', 'Seu painel'], ['receitas', '/receitas', 'Receitas'], ['nova-receita', '/receitas/nova', 'Nova receita'],
     ['ingredientes', '/ingredientes', 'Ingredientes'], ['planejamento', '/planejamento', 'Planejamento'],
@@ -77,6 +95,7 @@ try {
     await writeFile(join(output, `${name}.png`), Buffer.from(shot.data, 'base64'))
   }
   process.stdout.write('Capturas salvas em docs/manual/imagens.\n')
+  }
 } finally {
   socket?.close(); chrome?.kill(); vite?.kill()
   // Only the unique temporary directory created by mkdtemp is removed.
