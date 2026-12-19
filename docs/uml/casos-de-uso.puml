@@ -14,6 +14,8 @@ rectangle "Prato da Semana" {
   usecase "Gerenciar listas de compras" as Shopping
   usecase "Exportar e restaurar backup" as Backup
   usecase "Configurar preferências" as Settings
+  usecase "Compartilhar cardápio" as ShareMenu
+  usecase "Compartilhar ou copiar lista" as ShareList
 }
 User -- Recipes
 User -- Ingredients
@@ -24,4 +26,6 @@ User -- Pantry
 User -- Shopping
 User -- Backup
 User -- Settings
+User -- ShareMenu
+User -- ShareList
 @enduml

@@ -1,5 +1,13 @@
 # Manual de uso — Prato da Semana
 
+Para enviar um cardápio pelo WhatsApp, abra **Planejamento → Compartilhar cardápio no WhatsApp**. O [guia de compartilhamento](../compartilhamento-whatsapp.md) explica cadastro de contatos, prévia e envio.
+
+Em **Compras → Compartilhar lista**, você também pode copiar o texto da lista ou abrir uma conversa no WhatsApp.
+
+![Prévia de lista de compras para copiar ou enviar](imagens/compras-compartilhar.png)
+
+![Tela de compartilhamento de cardápio](imagens/cardapio-compartilhar.png)
+
 Este guia apresenta as telas principais. As capturas foram feitas no app com dados fictícios em um perfil temporário do navegador. Os nomes e datas são exemplos.
 
 ## 1. Painel
@@ -65,3 +73,5 @@ Use a barra inferior para navegar. Abra Configurações pelo ícone no topo.
 ![Configurações no celular](imagens/celular-configuracoes.png)
 
 Na raiz do projeto, execute `npm run manual:capturar`. O script inicia o Vite e o Chrome em um perfil temporário, cria dados fictícios e substitui as imagens desta pasta. Requer Chrome instalado; se necessário, defina `CHROME_PATH` com o caminho do executável. Usa Node 20 com WebSocket experimental. Revise as imagens e o texto quando uma tela mudar.
+
+Para atualizar apenas as imagens de compartilhamento, execute `npm run manual:capturar:compartilhamento`.

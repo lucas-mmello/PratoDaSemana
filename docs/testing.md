@@ -22,6 +22,9 @@ npm run build
 
 ## O que a suíte cobre hoje
 
+- Contatos do WhatsApp, validação do número, codificação do link, prévia de cardápio com receitas opcionais e formatação das listas de compras.
+- Interface de compartilhamento, edição da prévia e cópia de listas para a área de transferência.
+
 - Consulta de armazenamento com API indisponível, estimativas e solicitação explícita de persistência.
 
 - Normalização de ingrediente, identidade por nome/marca e deduplicação de aliases; consolidação da despensa com conversões compatíveis.

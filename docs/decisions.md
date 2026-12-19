@@ -133,6 +133,13 @@
 - A tela de configurações consulta estimativas da Storage API quando disponíveis e oferece solicitação explícita de persistência.
 - A concessão depende do navegador. A estimativa cobre a origem, incluindo banco e cache. Backups ZIP continuam disponíveis para recuperação e transferência.
 
+### ADR-022 — Compartilhamento por link do WhatsApp
+
+- O app prepara um link Click to Chat com número internacional e mensagem editável. A pessoa confirma o envio no WhatsApp.
+- Contatos ficam nas preferências locais e entram no backup. O número e o texto são compartilhados com o WhatsApp ao abrir o link.
+- Detalhes opcionais das receitas vêm do catálogo atual. O planejamento preserva nomes e porções registrados.
+- Listas de compras podem ser compartilhadas com os mesmos contatos ou copiadas como texto editável. Itens comprados ficam de fora por padrão.
+
 ## Decisões pendentes
 
 - **Imagens:** validar em fotos reais e celulares diferentes se o alvo de 300 KiB e o limite inicial de 1200 px mantêm qualidade suficiente.

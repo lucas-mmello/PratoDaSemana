@@ -1,5 +1,6 @@
 import { Archive, Check, Settings2 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import type { MealCategoryDefinition, MealCategoryIconKey, PlannedRecipeEditBehavior } from '@backend/models'
 import { MealCategoryIcon } from '../meal-planning/components/MealCategoryIcon'
 import { mealCategoryService } from '@backend/services/meal-planning/mealCategoryService'
@@ -93,6 +94,7 @@ export function SettingsPage() {
       {loading ? <div className="settings-loading">Carregando suas preferências…</div> : <>
         <InstallAppSection />
         <StorageSection />
+        <section className="settings-section"><h2>Contatos do WhatsApp</h2><p>Cadastre destinatários e prepare mensagens do cardápio.</p><Link className="button-primary" to="/compartilhar-cardapio">Gerenciar contatos</Link></section>
         <Suspense fallback={<p className="settings-loading">Carregando opções de backup…</p>}><BackupSection /></Suspense>
         <section className="settings-section" aria-labelledby="recipe-edit-heading">
           <div className="settings-section-heading"><span className="settings-section-icon"><Settings2 size={18} /></span><div><h2 id="recipe-edit-heading">Quando uma receita planejada mudar</h2><p>Escolha o que acontece com as refeições futuras que usam essa receita.</p></div></div>

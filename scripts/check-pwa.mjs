@@ -54,7 +54,7 @@ try {
     const failures = []
     for (const width of [320, 375, 768, 1024, 1440]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false })
-      for (const [path, title] of [['/', 'Seu painel'], ['/receitas', 'Receitas'], ['/receitas/nova', 'Nova receita'], ['/ingredientes', 'Ingredientes'], ['/planejamento', 'Planejamento'], ['/despensa', 'Despensa'], ['/compras', 'Lista de compras'], ['/configuracoes', 'Configurações']]) {
+      for (const [path, title] of [['/', 'Seu painel'], ['/receitas', 'Receitas'], ['/receitas/nova', 'Nova receita'], ['/ingredientes', 'Ingredientes'], ['/planejamento', 'Planejamento'], ['/despensa', 'Despensa'], ['/compras', 'Lista de compras'], ['/configuracoes', 'Configurações'], ['/compartilhar-cardapio', 'Cardápio no WhatsApp']]) {
         await send('Page.navigate', { url: `http://127.0.0.1:5187${path}` })
         await until(() => evaluate(`location.pathname === ${JSON.stringify(path)} && document.querySelector('h1')?.textContent.includes(${JSON.stringify(title)})`), title)
         const layout = await evaluate(`(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth, overflow: [...document.querySelectorAll('body *')].filter(el => { const r = el.getBoundingClientRect(); return r.width && (r.right > innerWidth + 2 || r.left < -2) && getComputedStyle(el).position !== 'absolute' }).slice(0, 4).map(el => el.tagName + '.' + String(el.className).slice(0, 60)) }))()`)

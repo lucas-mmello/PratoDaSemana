@@ -29,7 +29,14 @@ O painel reúne refeições planejadas e realizadas, aderência, porções e rec
 - Catálogo de ingredientes, marcas e sinônimos.
 - Despensa com consolidação de quantidades e listas de compras por período.
 - Backup e restauração ZIP com revisão de conflitos.
+- Compartilhamento de cardápios e listas de compras pelo WhatsApp, com texto editável e cópia de listas.
 - Interface responsiva, cache offline e instalação como PWA.
+
+### Compartilhamento de compras
+
+![Prévia editável da lista de compras com opções de cópia e WhatsApp](docs/manual/imagens/compras-compartilhar.png)
+
+Selecione um contato para abrir a conversa ou copie o texto para outro aplicativo. Itens já comprados podem ser incluídos na prévia.
 
 ## Arquitetura
 
@@ -75,6 +82,7 @@ Os comandos de verificação da PWA e dos layouts usam Chrome instalado. Veja a 
 | [CI/CD](docs/ci-cd.md) | Testes e publicação na Vercel |
 | [PWA](docs/publicacao-pwa.md) | Instalação e armazenamento |
 | [Backup](docs/backup.md) | Exportação e restauração |
+| [WhatsApp](docs/compartilhamento-whatsapp.md) | Contatos, prévia e compartilhamento |
 | [Roadmap](docs/roadmap.md) | Etapas e pendências |
 | [Direção visual](docs/ui-ux.md) | Paleta, tipografia e ícones |
 | [Dashboard](docs/dashboard-proposal.md) | Indicadores e regras |

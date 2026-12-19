@@ -62,6 +62,8 @@
 - [x] Confirmar alterações de preferência antes de salvar.
 - [x] Mostrar estimativa de armazenamento e oferecer solicitação de persistência do navegador.
 - [x] Limpeza local protegida por confirmação.
+- [x] Preparar cardápio para WhatsApp com contatos locais, prévia editável e receitas opcionais.
+- [x] Compartilhar listas de compras com contatos e copiar o texto, com inclusão opcional de itens comprados.
 
 ## Etapa 6 — PWA e acabamento
 

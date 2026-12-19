@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "migration:make": "node scripts/generate-migration.mjs",
     "manual:capturar": "node --experimental-websocket scripts/capture-manual.mjs",
+    "manual:capturar:compartilhamento": "node --experimental-websocket scripts/capture-manual.mjs --sharing",
     "pwa:verificar": "node --experimental-websocket scripts/check-pwa.mjs",
     "pwa:atualizacao": "node --experimental-websocket scripts/check-pwa.mjs --update",
     "layout:verificar": "node --experimental-websocket scripts/check-pwa.mjs --layout"

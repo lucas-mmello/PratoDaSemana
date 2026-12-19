@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 
 const services = vi.hoisted(() => ({
   categories: vi.fn(), recipes: vi.fn(), listRange: vi.fn(), addOccurrence: vi.fn(), recordUnplannedMeal: vi.fn(), addRecipe: vi.fn(), removeRecipe: vi.fn(), markCompleted: vi.fn(), markSkipped: vi.fn(), updateActualRecipe: vi.fn()
@@ -33,7 +34,7 @@ describe('MealPlanningPage', () => {
   afterEach(() => { cleanup(); vi.clearAllMocks() })
 
   it('shows a seven-day view and creates a meal occurrence for the selected day', async () => {
-    render(<MealPlanningPage />)
+    render(<MemoryRouter><MealPlanningPage /></MemoryRouter>)
     expect(await screen.findAllByText('Nenhuma refeição planejada para este dia.')).toHaveLength(7)
     fireEvent.click(screen.getAllByRole('button', { name: 'Planejar refeição' })[0])
     fireEvent.change(screen.getByLabelText('Categoria'), { target: { value: 'lunch' } })
@@ -47,7 +48,7 @@ describe('MealPlanningPage', () => {
   })
 
   it('records a meal outside the plan using a saved recipe', async () => {
-    render(<MealPlanningPage />)
+    render(<MemoryRouter><MealPlanningPage /></MemoryRouter>)
     await screen.findAllByText('Nenhuma refeição planejada para este dia.')
     fireEvent.click(screen.getAllByRole('button', { name: 'Registrar realizada' })[0])
     fireEvent.change(screen.getByLabelText('Receita cadastrada (opcional)'), { target: { value: recipe.id } })
@@ -65,7 +66,7 @@ describe('MealPlanningPage', () => {
       actualItems: [{ recipeId: recipe.id, recipeName: recipe.name, servings: 2, ingredientSnapshot: [{ ingredientName: 'Arroz', normalizedName: 'arroz', normalizedBrand: '', quantity: 100, unit: 'g' }] }],
       completedAt: '', createdAt: '', updatedAt: ''
     }])
-    const { container } = render(<MealPlanningPage />)
+    const { container } = render(<MemoryRouter><MealPlanningPage /></MemoryRouter>)
     await screen.findByText(/Ajuste as porções e quantidades realmente consumidas/)
     const form = container.querySelector('.meal-actual-form')!
     fireEvent.change(form.querySelector('[name="servings"]')!, { target: { value: '1' } })
