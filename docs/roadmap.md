@@ -72,3 +72,9 @@
 - [x] Verificação automatizada de cache e rota offline no Chrome local.
 - [x] Ajustar foco, navegação por teclado, leitura, movimento reduzido e layouts responsivos. Verificar largura das rotas no Chrome.
 - [x] Atualizar diagramas e ADRs conforme a implementação real.
+
+## Catálogo inicial e navegação
+
+- [x] Instalar catálogo local de 256 ingredientes genéricos sem duplicar cadastros existentes.
+- [x] Criar receita diretamente de uma refeição planejada e retornar à semana.
+- [x] Ajustar o botão do painel para exibir o texto completo em telas pequenas.

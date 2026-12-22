@@ -56,6 +56,19 @@ describe('MealPlanningPage', () => {
     await waitFor(() => expect(services.recordUnplannedMeal).toHaveBeenCalledWith(expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), 'lunch', recipe.id, recipe.name, recipe.servings))
   })
 
+  it('offers contextual recipe creation when the catalog is empty', async () => {
+    services.recipes.mockResolvedValue([])
+    const today = new Date()
+    const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+    services.listRange.mockResolvedValue([{
+      id: 'plan-1', date, categoryId: category.id, categoryName: category.name, occurrence: 1, status: 'planned', items: []
+    }])
+    render(<MemoryRouter><MealPlanningPage /></MemoryRouter>)
+    expect(await screen.findByText(/Seu catálogo de receitas está vazio/)).toBeTruthy()
+    const links = screen.getAllByRole('link', { name: 'Criar receita' })
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/receitas/nova', '/receitas/nova?planId=plan-1'])
+  })
+
   it('lets the user adjust actual portions and consumed ingredient quantities', async () => {
     const monday = new Date()
     monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7))

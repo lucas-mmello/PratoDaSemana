@@ -37,6 +37,11 @@ Este registro resume a evolução do Prato da Semana para quem deseja conhecer a
 - **Decisão** — Abrir a conversa por Click to Chat para confirmação do envio. [Guia](compartilhamento-whatsapp.md) e [ADR-022](decisions.md).
 - **Ampliação** — Listas de compras também podem ser copiadas ou compartilhadas com contatos salvos.
 
+## Catálogo inicial e planejamento
+
+- **Entrega** — Catálogo local com 256 ingredientes genéricos, busca e exibição progressiva. Criação de receita a partir da refeição planejada e correção do botão do painel em telas pequenas.
+- **Decisão** — Selecionar nomes com referência ao USDA FoodData Central e instalar uma vez, preservando os cadastros existentes. [ADR-023](decisions.md).
+
 ## Como registrar novas entregas
 
 Adicione uma seção curta ao final com a data ou versão, o que mudou, a decisão principal e links para os detalhes. Registre mudanças de arquitetura nos ADRs e pendências no roadmap. Atualize este histórico junto da entrega correspondente.

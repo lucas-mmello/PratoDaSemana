@@ -32,6 +32,14 @@ Receitas, imagens, planejamento e listas são armazenados no IndexedDB do dispos
 
 Depois da primeira abertura online e da ativação do service worker, as telas e os dados locais podem funcionar offline. Limpar dados do site ou a remoção de armazenamento pelo navegador pode apagar os registros locais. Guarde cópias dos backups. Veja [armazenamento no navegador](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Client-side_storage).
 
+## Atualizações
+
+A publicação na Vercel disponibiliza os arquivos novos para a aba e para o app instalado. O aplicativo verifica ao abrir e ao recuperar a conexão. No modo instalado, uma atualização pronta mostra as opções **Atualizar agora** e **Mais tarde**. Em **Configurações → Atualizações do aplicativo**, também é possível verificar e aplicar manualmente.
+
+Salve os formulários antes de aplicar. A interface é recarregada e os dados permanecem no IndexedDB. O navegador pode aplicar uma versão pendente ao fechar e reabrir todas as janelas. A verificação depende de conexão e suporte a service workers. Em desenvolvimento, a atualização PWA fica desabilitada.
+
+A implementação usa o [fluxo de confirmação do Vite PWA](https://vite-pwa-org.netlify.app/guide/prompt-for-update.html).
+
 ## Verificação local
 
 ```sh

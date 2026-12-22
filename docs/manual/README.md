@@ -1,5 +1,7 @@
 # Manual de uso — Prato da Semana
 
+Em **Configurações → Atualizações do aplicativo**, consulte a versão instalada e verifique se há uma atualização. No app instalado, um aviso oferece **Atualizar agora** ou **Mais tarde** quando uma versão está pronta. Salve seus formulários antes de atualizar.
+
 Para enviar um cardápio pelo WhatsApp, abra **Planejamento → Compartilhar cardápio no WhatsApp**. O [guia de compartilhamento](../compartilhamento-whatsapp.md) explica cadastro de contatos, prévia e envio.
 
 Em **Compras → Compartilhar lista**, você também pode copiar o texto da lista ou abrir uma conversa no WhatsApp.
@@ -30,13 +32,15 @@ Informe nome, porções, ingredientes e etapas. A foto é opcional; escolha JPG,
 
 ![Catálogo de ingredientes](imagens/ingredientes.png)
 
-No catálogo, cadastre ingredientes e, se necessário, marcas e sinônimos. Ao criar uma receita, selecione uma sugestão do catálogo para vincular o ingrediente.
+O catálogo já inclui ingredientes genéricos. Busque por nome, marca ou sinônimo e use **Mostrar mais ingredientes** para navegar. Cadastre itens próprios quando precisar de outra marca ou nome. Ao criar uma receita, selecione uma sugestão para vincular o ingrediente.
 
 ## 4. Semana e histórico
 
 ![Planejamento semanal](imagens/planejamento.png)
 
 Em **Semana**, navegue pelas datas e escolha **Planejar refeição**. Selecione uma categoria e adicione uma ou mais receitas. É possível repetir categorias no mesmo dia. Marque a refeição como realizada ou pulada; após realizar, ajuste as porções e quantidades consumidas. Para uma refeição espontânea, use **Registrar realizada**.
+
+Em uma refeição planejada, escolha **Criar receita** para abrir o cadastro. Ao salvar, a receita é adicionada à refeição e você volta à semana correspondente.
 
 ## 5. Despensa
 

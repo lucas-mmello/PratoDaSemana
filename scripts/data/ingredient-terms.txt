@@ -1,0 +1,265 @@
+# Grãos e cereais
+Arroz branco|Rice, white
+Arroz integral|Rice, brown
+Arroz selvagem|Wild rice
+Feijão preto|Beans, black
+Feijão branco|Beans, white
+Feijão pinto|Beans, pinto
+Feijão vermelho|Beans, kidney, red
+Lentilha|Lentils, raw
+Grão-de-bico|Chickpeas (garbanzo beans, bengal gram), mature seeds, raw
+Ervilha seca cozida|Peas, split, mature seeds, cooked
+Milho verde|Corn, sweet, yellow, raw
+Canjica de milho|Corn grain, white
+Aveia em flocos|Cereals, oats, regular and quick
+Farinha de trigo|Wheat flour, white, all-purpose
+Farinha integral|Wheat flour, whole-grain
+Farinha de milho|Corn flour, whole-grain, yellow
+Fubá|Cornmeal, whole-grain, yellow
+Quinoa|Quinoa, uncooked
+Cevada|Barley, pearled, raw
+Centeio|Rye grain
+Trigo para quibe|Bulgur, dry
+Amaranto|Amaranth grain, uncooked
+Arroz branco cozido|Rice, white, long-grain, regular, enriched, cooked
+Arroz integral cozido|Rice, brown, medium-grain, cooked (Includes foods for USDA's Food Distribution Program)
+# Massas e panificação
+Macarrão de espinafre|Spaghetti, spinach, dry
+Macarrão integral|Pasta, whole-wheat
+Macarrão de arroz|Rice noodles, dry
+Lasanha de queijo congelada|Lasagna, cheese, frozen, unprepared
+Talharim|Noodles, egg, dry
+Cuscuz|Couscous, dry
+Pão francês|Bread, french or vienna
+Pão integral|Bread, whole-wheat, commercially prepared
+Pão de forma branco|Bread, white, commercially prepared
+Pão sírio|Bread, pita, white
+Tortilha de trigo|Tortillas, ready-to-bake or -fry, flour
+Tortilha de milho|Tortillas, ready-to-bake or -fry, corn
+Fermento biológico seco|Leavening agents, yeast, baker's, active dry
+Fermento químico|Leavening agents, baking powder
+Bicarbonato de sódio|Leavening agents, baking soda
+Amido de milho|Cornstarch
+# Verduras e legumes
+Alface americana|Lettuce, iceberg (includes crisphead types), raw
+Rúcula|Arugula, raw
+Couve|Collards, raw
+Espinafre|Spinach, raw
+Repolho verde|Cabbage, raw
+Repolho roxo|Cabbage, red, raw
+Acelga|Chard, swiss, raw
+Brócolis|Broccoli, raw
+Couve-flor|Cauliflower, raw
+Abobrinha|Squash, summer, zucchini
+Abóbora|Pumpkin, raw
+Cenoura|Carrots, raw
+Batata inglesa|Potatoes, flesh and skin, raw
+Batata-doce|Sweet potato, raw
+Mandioca|Cassava, raw
+Beterraba|Beets, raw
+Pepino|Cucumber, with peel, raw
+Tomate|Tomatoes, red, ripe, raw
+Berinjela|Eggplant, raw
+Chuchu|Chayote, fruit, raw
+Quiabo|Okra, raw
+Pimentão verde|Peppers, sweet, green, raw
+Pimentão vermelho|Peppers, sweet, red, raw
+Pimentão amarelo|Peppers, sweet, yellow, raw
+Vagem|Beans, snap, green, raw
+Aspargo|Asparagus, raw
+Alho-poró|Leeks, (bulb and lower leaf-portion), raw
+Nabo|Turnips, raw
+Rabanete|Radishes, raw
+Salsão|Celery, raw
+Ervilha fresca|Peas, green, raw
+Milho em conserva|Corn, sweet, yellow, canned
+Palmito em conserva|Hearts of palm, canned
+# Frutas
+Banana|Bananas, raw
+Maçã Fuji|Apples, raw, fuji, with skin (Includes foods for USDA's Food Distribution Program)
+Pera|Pears, raw
+Laranja|Oranges, raw
+Limão-siciliano|Lemons, raw
+Limão-taiti|Limes, raw
+Abacaxi|Pineapple, raw
+Mamão|Papayas, raw
+Manga|Mangos, raw
+Uva|Grapes, red or green (European type
+Morango|Strawberries, raw
+Melancia|Watermelon, raw
+Melão|Melons, cantaloupe, raw
+Abacate|Avocados, raw
+Kiwi|Kiwifruit, green, raw
+Goiaba|Guavas, common, raw
+Maracujá|Passion-fruit
+Pêssego|Peaches, yellow, raw
+Ameixa|Plums, raw
+Ameixa seca|Plums, dried (prunes), uncooked
+Caqui|Persimmons, japanese, raw
+Figo|Figs, raw
+Coco fresco|Nuts, coconut meat, raw
+Mirtilo|Blueberries, raw
+Framboesa|Raspberries, raw
+Amora|Blackberries, raw
+Cereja|Cherries, sweet, raw
+Damasco|Apricots, raw
+Tangerina|Tangerines
+Romã|Pomegranates, raw
+Uva-passa|Raisins, golden, seedless
+# Carnes e proteínas
+Peito de frango assado|Chicken, broilers or fryers, breast, meat and skin, cooked, roasted
+Sobrecoxa de frango com pele|Chicken, broilers or fryers, thigh, meat and skin, raw
+Frango inteiro|Chicken, broilers or fryers, meat and skin, raw
+Carne bovina moída|Beef, ground
+Fígado bovino|Beef, variety meats and by-products, liver, raw
+Lombo suíno|Pork, fresh, loin, whole
+Costela suína|Pork, fresh, spareribs, separable lean and fat, raw
+Presunto|Ham, sliced, regular (approximately 11% fat)
+Bacon|Pork, cured, bacon, unprepared
+Linguiça suína|Sausage, pork, chorizo, link or ground, raw
+Peru|Turkey, whole, meat only, raw
+Salmão|Fish, salmon, Atlantic, farmed, raw
+Atum fresco|Fish, tuna, fresh
+Atum em conserva|Fish, tuna, light, canned in water
+Sardinha em conserva|Fish, sardine, Atlantic, canned in oil
+Tilápia|Fish, tilapia, raw
+Camarão|Crustaceans, shrimp, raw
+Ovo de galinha|Egg, whole, raw, fresh
+Clara de ovo|Egg, white, raw, fresh
+Gema de ovo|Egg, yolk, raw, fresh
+Tofu|Tofu, raw, firm
+# Leites e derivados
+Leite integral|Milk, whole, 3.25% milkfat
+Leite desnatado|Milk, nonfat, fluid
+Leite semidesnatado|Milk, reduced fat, fluid, 2% milkfat
+Leite em pó|Milk, dry, whole
+Iogurte natural|Yogurt, plain, whole milk
+Iogurte grego|Yogurt, Greek, plain
+Queijo muçarela|Cheese, mozzarella, whole milk
+Queijo parmesão|Cheese, parmesan, hard
+Ricota|Cheese, ricotta, whole milk
+Cream cheese|Cheese, cream
+Manteiga|Butter, without salt
+Margarina|Margarine, regular
+Leite condensado|Milk, canned, condensed
+# Temperos e mercearia
+Alho|Garlic, raw
+Cebola|Onions, raw
+Cebolinha|Onions, spring or scallions (includes tops and bulb), raw
+Salsa|Parsley, fresh
+Coentro|Coriander (cilantro) leaves, raw
+Manjericão|Basil, fresh
+Alecrim|Rosemary, fresh
+Orégano seco|Spices, oregano, dried
+Canela em pó|Spices, cinnamon, ground
+Pimenta-do-reino|Spices, pepper, black
+Páprica|Spices, paprika
+Cominho|Spices, cumin seed
+Cúrcuma|Spices, turmeric, ground
+Gengibre|Ginger root, raw
+Louro|Spices, bay leaf
+Noz-moscada|Spices, nutmeg
+Sal|Salt, table
+Açúcar refinado|Sugars, granulated
+Açúcar mascavo|Sugars, brown
+Mel|Honey
+Óleo de soja|Oil, soybean, salad or cooking
+Azeite de oliva|Oil, olive, salad or cooking
+Óleo de girassol|Oil, sunflower
+Vinagre de maçã|Vinegar, cider
+Vinagre de vinho|Vinegar, red wine
+Molho de soja|Soy sauce
+Molho de tomate|Tomato products, canned, sauce
+Extrato de tomate|Tomato products, canned, paste
+Mostarda|Mustard, prepared
+Maionese|Salad dressing, mayonnaise
+Cacau em pó|Cocoa, dry powder, unsweetened
+Chocolate amargo|Chocolate, dark, 70-85% cacao solids
+Café coado|Beverages, coffee, brewed, breakfast blend
+Chá preto gelado|Beverages, tea, black, ready to drink, decaffeinated
+# Oleaginosas e sementes
+Amendoim|Peanuts, all types, raw
+Castanha de caju|Nuts, cashew nuts, raw
+Castanha-do-pará|Nuts, brazilnuts, dried, unblanched
+Nozes|Nuts, walnuts, english
+Amêndoas|Nuts, almonds
+Avelã|Nuts, hazelnuts or filberts
+Chia|Seeds, chia seeds, dried
+Linhaça|Seeds, flaxseed
+Gergelim|Seeds, sesame seeds, whole, dried
+Semente de abóbora|Seeds, pumpkin and squash seed kernels, dried
+Semente de girassol|Seeds, sunflower seed kernels, dried
+Pasta de amendoim|Peanut butter, smooth
+# Outros alimentos e preparações
+Feijão vermelho cozido|Beans, kidney, red, mature seeds, cooked, boiled, without salt
+Feijão preto cozido|Beans, black, mature seeds, cooked, boiled, without salt
+Lentilha cozida|Lentils, mature seeds, cooked, boiled, without salt
+Grão-de-bico cozido|Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt
+Soja em grãos|Soybeans, mature seeds, raw
+Edamame|Soybeans, green, raw
+Milho verde cozido|Corn, sweet, yellow, cooked, boiled, drained, without salt
+Granola|Cereals ready-to-eat, granola
+Farelo de aveia|Oat bran, raw
+Farelo de trigo|Wheat bran, crude
+Germe de trigo|Wheat germ, crude
+Farinha de arroz|Rice flour, white
+Farinha de centeio|Rye flour
+Farinha de aveia|Oat flour, partially debranned
+Fécula de batata|Potato flour
+Pão de centeio|Bread, rye
+Pão de hambúrguer|Rolls, hamburger or hotdog, plain
+Tortilha de milho assada|Tortillas, ready-to-bake or -fry, corn
+Peito de frango cru|Chicken, broilers or fryers, breast, meat and skin, raw
+Frango cozido|Chicken, broilers or fryers, meat only, cooked
+Carne de porco moída|Pork, ground
+Ovo cozido|Egg, whole, cooked, hard-boiled
+Ovo mexido|Egg, whole, cooked, scrambled
+Queijo cottage|Cheese, cottage, creamed
+Queijo cheddar|Cheese, cheddar
+Queijo suíço|Cheese, swiss
+Queijo feta|Cheese, feta
+Leite de cabra|Milk, goat, fluid
+Iogurte desnatado|Yogurt, plain, skim milk
+Manteiga com sal|Butter, salted
+Mexilhão|Mollusks, mussel, blue, raw
+Caranguejo|Crustaceans, crab, blue, raw
+Abóbora cozida|Pumpkin, cooked, boiled, drained, without salt
+Batata inglesa cozida|Potatoes, boiled, cooked in skin, flesh, without salt
+Cenoura cozida|Carrots, cooked, boiled, drained, without salt
+Brócolis cozido|Broccoli, cooked, boiled, drained, without salt
+Couve-flor cozida|Cauliflower, cooked, boiled, drained, without salt
+Espinafre cozido|Spinach, cooked, boiled, drained, without salt
+Repolho cozido|Cabbage, cooked, boiled, drained, without salt
+Berinjela cozida|Eggplant, cooked, boiled, drained, without salt
+Beterraba cozida|Beets, cooked, boiled, drained
+Batata-doce cozida|Sweet potato, cooked, boiled, without skin
+Cogumelo fresco|Mushrooms, white, raw
+Banana-da-terra verde|Plantains, green, raw
+Azeitona verde|Olives, pickled, canned or bottled, green
+Azeitona preta|Olives, ripe, canned (small-extra large)
+Alcaparra|Capers, canned
+Ervilha em conserva|Peas, green, canned
+Milho amarelo congelado|Corn, sweet, yellow, frozen
+Tomate seco|Tomatoes, sun-dried
+Tomate pelado|Tomatoes, red, ripe, canned
+Cogumelo em conserva|Mushrooms, canned
+Alho em pó|Spices, garlic powder
+Cebola em pó|Spices, onion powder
+Pimenta-caiena|Spices, pepper, red or cayenne
+Cravo-da-índia|Spices, cloves, ground
+Tomilho fresco|Thyme, fresh
+Hortelã fresca|Spearmint, fresh
+Suco de limão|Lime juice, raw
+Suco de laranja em conserva|Orange juice, canned, unsweetened
+Suco de abacaxi em conserva|Pineapple juice, canned or bottled, unsweetened, with added ascorbic acid
+Chocolate ao leite|Candies, milk chocolate
+Chocolate branco|Candies, white chocolate
+Chocolate em pó adoçado|Beverages, chocolate powder
+Açúcar de confeiteiro|Sugars, powdered
+Xarope de bordo|Syrups, maple
+Gelatina em pó|Gelatins, dry powder, unsweetened
+Noz-pecã|Nuts, pecans
+Pistache|Nuts, pistachio nuts
+Macadâmia|Nuts, macadamia nuts
+Castanha de caju torrada|Nuts, cashew nuts, dry roasted
+Amendoim torrado|Peanuts, all types, dry-roasted

@@ -140,6 +140,20 @@
 - Detalhes opcionais das receitas vêm do catálogo atual. O planejamento preserva nomes e porções registrados.
 - Listas de compras podem ser compartilhadas com os mesmos contatos ou copiadas como texto editável. Itens comprados ficam de fora por padrão.
 
+### ADR-023 — Catálogo inicial local de ingredientes
+
+- O catálogo contém 256 nomes genéricos selecionados em português, com referências a registros do USDA FoodData Central SR Legacy, disponibilizados em domínio público.
+- Os nomes são uma seleção editorial para uso culinário. O app não importa marcas, valores nutricionais ou alegações de equivalência nutricional.
+- O seeder instala o catálogo uma vez, preserva identidades existentes por nome e marca e registra a versão em `preferences`. O catálogo funciona offline e pode receber cadastros próprios.
+- A lista e o gerador estão em [ingredient-terms.txt](../scripts/data/ingredient-terms.txt) e [generate-ingredient-catalog.py](../scripts/generate-ingredient-catalog.py). A fonte está em [FoodData Central](https://fdc.nal.usda.gov/download-datasets/).
+- Criar uma receita a partir de uma refeição planejada retorna à semana original e tenta adicioná-la à refeição.
+
+### ADR-024 — Atualização da PWA com confirmação
+
+- A publicação disponibiliza os mesmos arquivos para a web e a PWA instalada. O service worker prepara a nova versão e aguarda a confirmação para ativá-la.
+- O aplicativo instalado apresenta um aviso quando há atualização pronta. As configurações permitem verificar e aplicar manualmente. A verificação ocorre também na abertura e no retorno da conexão.
+- A aplicação recarrega a interface e preserva o IndexedDB. A pessoa deve salvar formulários antes de atualizar.
+
 ## Decisões pendentes
 
 - **Imagens:** validar em fotos reais e celulares diferentes se o alvo de 300 KiB e o limite inicial de 1200 px mantêm qualidade suficiente.

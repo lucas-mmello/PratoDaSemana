@@ -26,7 +26,8 @@ O painel reúne refeições planejadas e realizadas, aderência, porções e rec
 
 - Cadastro de receitas com ingredientes, etapas e fotos otimizadas.
 - Planejamento por data e categoria, registro do consumo e histórico.
-- Catálogo de ingredientes, marcas e sinônimos.
+- Catálogo inicial com 256 ingredientes genéricos, disponível offline, com marcas e sinônimos personalizáveis.
+- Criação de receitas diretamente a partir de uma refeição planejada.
 - Despensa com consolidação de quantidades e listas de compras por período.
 - Backup e restauração ZIP com revisão de conflitos.
 - Compartilhamento de cardápios e listas de compras pelo WhatsApp, com texto editável e cópia de listas.
