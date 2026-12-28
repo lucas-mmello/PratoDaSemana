@@ -42,6 +42,12 @@ Este registro resume a evolução do Prato da Semana para quem deseja conhecer a
 - **Entrega** — Catálogo local com 256 ingredientes genéricos, busca e exibição progressiva. Criação de receita a partir da refeição planejada e correção do botão do painel em telas pequenas.
 - **Decisão** — Selecionar nomes com referência ao USDA FoodData Central e instalar uma vez, preservando os cadastros existentes. [ADR-023](decisions.md).
 
+## Atualizações da PWA
+
+- **Entrega** — Verificação na abertura e ao recuperar a conexão, aviso no app instalado e controle manual em Configurações.
+- **Decisão** — Aplicar a atualização após confirmação, preservando o IndexedDB. [ADR-024](decisions.md) e [guia da PWA](publicacao-pwa.md).
+- **Validação** — Teste automatizado no Chrome para ativação da versão nova e acesso offline aos dados. A validação em aparelhos físicos continua pendente.
+
 ## Como registrar novas entregas
 
 Adicione uma seção curta ao final com a data ou versão, o que mudou, a decisão principal e links para os detalhes. Registre mudanças de arquitetura nos ADRs e pendências no roadmap. Atualize este histórico junto da entrega correspondente.

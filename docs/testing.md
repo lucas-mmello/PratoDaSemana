@@ -35,6 +35,8 @@ npm run build
 - Backup ZIP com imagens, validação de versão e caminhos, escolha de conflitos e preservação de versões locais.
 - Criação de banco v2, migração v1→v2, consolidação de ingredientes duplicados, preservação de imagem e remapeamento de referências.
 - Idempotência dos seeders de categorias e preferências.
+- Instalação idempotente do catálogo inicial e preservação de dados existentes.
+- Verificação manual da PWA, estado offline e confirmação de atualização nas configurações.
 - Fluxos de cadastro de ingredientes, criação de ocorrências e refeições realizadas fora do plano, despensa e listas de compras.
 - Geração/registro de migrations sem colisão de timestamp.
 
@@ -43,3 +45,14 @@ npm run build
 Ao implementar uma funcionalidade, adicione os testes junto com o código. Amplie a cobertura da interface de importação e instalação e valide a instalação em celulares reais. O comando `npm run pwa:verificar` verifica o manifesto, o cache, uma rota e a persistência local no Chrome sem o servidor.
 
 Use `fake-indexeddb` para provar migrações/consultas do repositório e teste de componente somente quando o comportamento visível importa. Não faça teste depender do horário real, da rede, de IDs aleatórios fixos ou da ordem entre arquivos.
+
+## Verificação no navegador
+
+```sh
+npm run build
+npm run pwa:verificar
+npm run pwa:atualizacao
+npm run layout:verificar
+```
+
+Os comandos abrem o Chrome em perfil temporário. A atualização é simulada localmente e a verificação de layout inclui o botão de planejamento em larguras móveis. A instalação em Android e iOS físicos permanece uma etapa de validação manual.
