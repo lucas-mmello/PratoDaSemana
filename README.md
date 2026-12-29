@@ -26,11 +26,20 @@ O painel reúne refeições planejadas e realizadas, aderência, porções e rec
 
 - Cadastro de receitas com ingredientes, etapas e fotos otimizadas.
 - Planejamento por data e categoria, registro do consumo e histórico.
-- Catálogo de ingredientes, marcas e sinônimos.
+- Catálogo local com 371 ingredientes genéricos, incluindo 115 opções brasileiras e regionais. Marcas e sinônimos podem ser personalizados.
+- Expansão incremental do catálogo em instalações existentes, com preservação dos cadastros locais.
+- Criação de receitas diretamente a partir de uma refeição planejada.
 - Despensa com consolidação de quantidades e listas de compras por período.
 - Backup e restauração ZIP com revisão de conflitos.
 - Compartilhamento de cardápios e listas de compras pelo WhatsApp, com texto editável e cópia de listas.
 - Interface responsiva, cache offline e instalação como PWA.
+- Verificação de novas versões da PWA com confirmação e opção de atualização nas configurações.
+
+### Experiência no celular
+
+| Painel | Planejamento | Configurações |
+| --- | --- | --- |
+| ![Painel em tela móvel](docs/manual/imagens/celular-painel.png) | ![Planejamento em tela móvel](docs/manual/imagens/celular-semana.png) | ![Configurações em tela móvel](docs/manual/imagens/celular-configuracoes.png) |
 
 ### Compartilhamento de compras
 

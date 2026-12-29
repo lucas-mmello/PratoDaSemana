@@ -1,10 +1,16 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 const sourcePath = new URL('./src/', import.meta.url).pathname.replace(/^\/([A-Za-z]:\/)/, '$1')
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, '.', '')
+  return {
+  define: {
+    __APP_VERSION__: JSON.stringify(env.npm_package_version || '0.1.0'),
+    __APP_BUILD__: JSON.stringify(env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC')
+  },
   resolve: {
     alias: {
       '@backend': `${sourcePath}backend`,
@@ -15,7 +21,7 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       includeAssets: ['favicon.svg'],
       manifest: {
         name: 'Prato da Semana',
@@ -36,9 +42,11 @@ export default defineConfig({
         ]
       },
       workbox: {
+        clientsClaim: true,
         navigateFallback: '/index.html',
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,avif,woff2}']
       }
     })
   ]
+  }
 })

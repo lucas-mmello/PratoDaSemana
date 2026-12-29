@@ -2,6 +2,8 @@
 
 Este documento descreve o esquema Dexie/IndexedDB atual e recomendações que ainda dependem de validação do produto.
 
+O catálogo contém 371 ingredientes genéricos em dois lotes, incluindo 115 opções brasileiras e regionais. Seus IDs são UUID v5 estáveis e seus registros seguem o mesmo modelo dos ingredientes cadastrados pela pessoa. A preferência `defaultIngredientCatalogVersion` controla a aplicação incremental. Veja [ADR-025](decisions.md).
+
 ## Identificadores
 
 `Id` é um UUID representado como string, por exemplo `c33d8e3f-1f49-4a6e-a92d-90a781b742df`. Registros criados pelo usuário usam UUID v4 por `createId()`; os IDs fixos das quatro categorias iniciais são UUID v5 para permanecer iguais em todos os dispositivos e backups. O tipo aparece como `UUID` no diagrama para distingui-lo de texto livre.

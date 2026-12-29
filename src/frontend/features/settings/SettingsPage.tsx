@@ -7,6 +7,7 @@ import { mealCategoryService } from '@backend/services/meal-planning/mealCategor
 import { preferenceService } from '@backend/services/settings/preferenceService'
 import { InstallAppSection } from './InstallAppSection'
 import { StorageSection } from './StorageSection'
+import { AppUpdateSection } from './AppUpdateSection'
 const BackupSection = lazy(() => import('./BackupSection').then((module) => ({ default: module.BackupSection })))
 
 const behaviorOptions: { value: PlannedRecipeEditBehavior; title: string; description: string }[] = [
@@ -93,6 +94,7 @@ export function SettingsPage() {
       {message && <div className="settings-message" role="status"><Check size={16} />{message}</div>}
       {loading ? <div className="settings-loading">Carregando suas preferências…</div> : <>
         <InstallAppSection />
+        <AppUpdateSection />
         <StorageSection />
         <section className="settings-section"><h2>Contatos do WhatsApp</h2><p>Cadastre destinatários e prepare mensagens do cardápio.</p><Link className="button-primary" to="/compartilhar-cardapio">Gerenciar contatos</Link></section>
         <Suspense fallback={<p className="settings-loading">Carregando opções de backup…</p>}><BackupSection /></Suspense>

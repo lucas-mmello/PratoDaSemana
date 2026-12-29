@@ -7,6 +7,7 @@ import { normalizeText } from '@shared/utils/normalizeText'
 export function IngredientCatalogPage() {
   const [ingredients, setIngredients] = useState<Ingredient[]>([])
   const [query, setQuery] = useState('')
+  const [visibleCount, setVisibleCount] = useState(40)
   const [name, setName] = useState('')
   const [brand, setBrand] = useState('')
   const [category, setCategory] = useState('')
@@ -70,7 +71,7 @@ export function IngredientCatalogPage() {
 
   return <section className="ingredient-catalog-page">
     <header className="ingredient-catalog-heading">
-      <div><div className="eyebrow"><span className="eyebrow-line" /> SEU CATÁLOGO</div><h1>Ingredientes<em>.</em></h1><p>Organize nomes, marcas e sinônimos para reutilizar nas receitas.</p></div>
+      <div><div className="eyebrow"><span className="eyebrow-line" /> SEU CATÁLOGO</div><h1>Ingredientes<em>.</em></h1><p>Use os ingredientes básicos já disponíveis ou cadastre nomes, marcas e sinônimos próprios.</p></div>
     </header>
 
     {notice && <div className="ingredient-notice" role="status"><Check size={16} />{notice}</div>}
@@ -87,14 +88,15 @@ export function IngredientCatalogPage() {
       </form>
     </section>
 
-    <div className="ingredient-catalog-toolbar"><label className="recipe-search"><Search size={17} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar nome, marca ou sinônimo" aria-label="Buscar ingredientes" /></label><span className="recipe-results-count">{loading ? 'Carregando…' : `${visibleIngredients.length} ${visibleIngredients.length === 1 ? 'ingrediente' : 'ingredientes'}`}</span></div>
+    <div className="ingredient-catalog-toolbar"><label className="recipe-search"><Search size={17} /><input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setVisibleCount(40) }} placeholder="Buscar nome, marca ou sinônimo" aria-label="Buscar ingredientes" /></label><span className="recipe-results-count">{loading ? 'Carregando…' : `${visibleIngredients.length} ${visibleIngredients.length === 1 ? 'ingrediente' : 'ingredientes'}`}</span></div>
 
-    {loading ? <div className="ingredient-empty-state">Carregando o catálogo…</div> : visibleIngredients.length ? <div className="ingredient-list">{visibleIngredients.map((ingredient) => <article className="ingredient-card" key={ingredient.id}>
+    {loading ? <div className="ingredient-empty-state">Carregando o catálogo…</div> : visibleIngredients.length ? <div className="ingredient-list">{visibleIngredients.slice(0, visibleCount).map((ingredient) => <article className="ingredient-card" key={ingredient.id}>
       <div className="ingredient-card-icon"><Leaf size={18} /></div>
       <div className="ingredient-card-content"><div className="ingredient-card-title"><h2>{ingredient.name}</h2>{ingredient.brand && <span className="ingredient-brand">{ingredient.brand}</span>}</div>
         <div className="ingredient-card-meta">{ingredient.category && <span>{ingredient.category}</span>}{ingredient.aliases.length > 0 && <span className="ingredient-aliases"><Tags size={13} />{ingredient.aliases.join(', ')}</span>}</div>
         <form className="ingredient-alias-form" onSubmit={(event) => { event.preventDefault(); void addAlias(ingredient) }}><input aria-label={`Novo sinônimo para ${ingredient.name}`} value={aliasDrafts[ingredient.id] ?? ''} onChange={(event) => setAliasDrafts((current) => ({ ...current, [ingredient.id]: event.target.value }))} placeholder="Adicionar sinônimo" maxLength={80} /><button type="submit" disabled={!aliasDrafts[ingredient.id]?.trim()}>Adicionar</button></form>
       </div>
     </article>)}</div> : <div className="ingredient-empty-state"><Leaf size={29} /><h2>{ingredients.length ? 'Nenhum ingrediente encontrado.' : 'Seu catálogo começa aqui.'}</h2><p>{ingredients.length ? 'Tente outra busca.' : 'Cadastre ingredientes para associar nomes e sinônimos nas receitas.'}</p></div>}
+    {visibleCount < visibleIngredients.length && <button type="button" className="button-primary catalog-load-more" onClick={() => setVisibleCount((count) => count + 40)}>Mostrar mais ingredientes</button>}
   </section>
 }

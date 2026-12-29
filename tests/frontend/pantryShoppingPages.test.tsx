@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 const api = vi.hoisted(() => ({ pantryList: vi.fn(), pantryAdd: vi.fn(), pantryRemove: vi.fn(), lists: vi.fn(), items: vi.fn(), create: vi.fn(), add: vi.fn(), update: vi.fn(), remove: vi.fn(), archive: vi.fn() }))
 vi.mock('@backend/services/pantry/pantryService', () => ({ pantryService: { list: api.pantryList, add: api.pantryAdd, remove: api.pantryRemove } }))
 vi.mock('@backend/services/shopping/shoppingService', () => ({ shoppingService: { lists: api.lists, items: api.items, createList: api.create, addItem: api.add, updateItem: api.update, deleteItem: api.remove, archiveList: api.archive } }))
+vi.mock('@backend/services/ingredients/ingredientService', () => ({ ingredientService: { list: async () => [] } }))
 import { PantryPage } from '@frontend/features/pantry/PantryPage'
 import { ShoppingPage } from '@frontend/features/shopping/ShoppingPage'
 

@@ -59,6 +59,19 @@ try {
         await until(() => evaluate(`location.pathname === ${JSON.stringify(path)} && document.querySelector('h1')?.textContent.includes(${JSON.stringify(title)})`), title)
         const layout = await evaluate(`(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth, overflow: [...document.querySelectorAll('body *')].filter(el => { const r = el.getBoundingClientRect(); return r.width && (r.right > innerWidth + 2 || r.left < -2) && getComputedStyle(el).position !== 'absolute' }).slice(0, 4).map(el => el.tagName + '.' + String(el.className).slice(0, 60)) }))()`)
         if (layout.scroll > width + 2) failures.push(`${width}px ${path}: ${layout.scroll}px ${layout.overflow.join(', ')}`)
+          if (path === '/') {
+            const buttonVisible = await evaluate(`(() => {
+              const button = document.querySelector('.dashboard-plan-button');
+              if (!button) return false;
+              const label = [...button.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.includes('Planejar refeições'));
+              if (!label) return false;
+              const range = document.createRange(); range.selectNodeContents(label);
+              const text = range.getBoundingClientRect(), box = button.getBoundingClientRect();
+              return parseFloat(getComputedStyle(button).fontSize) >= 14 && text.width > 0 &&
+                text.left >= box.left && text.right <= box.right && text.top >= box.top && text.bottom <= box.bottom;
+            })()`)
+            if (!buttonVisible) failures.push(`${width}px: texto do botão Planejar refeições fora do botão`)
+          }
       }
     }
     if (failures.length) throw new Error(`Rotas com rolagem horizontal:\n${failures.join('\n')}`)
@@ -89,13 +102,19 @@ try {
   if (!before.caches.length || !before.databases.includes('prato-da-semana')) throw new Error('Cache ou banco local ausente.')
   if (updateCheck) {
     revision = 2
+      await evaluate(`(async () => {
+        const registration = await navigator.serviceWorker.getRegistration();
+        if (!registration) throw new Error('Registro ausente');
+        await registration.update();
+      })()`)
+      await until(() => evaluate("(async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting))()"), 'nova versão aguardando confirmação')
+      await send('Page.navigate', { url: 'http://127.0.0.1:5187/configuracoes' })
+      await until(() => evaluate("Boolean([...document.querySelectorAll('button')].find(button => button.textContent.includes('Atualizar agora')))"), 'ação de atualização')
     await evaluate(`(async () => {
-      const registration = await navigator.serviceWorker.getRegistration();
-      if (!registration) throw new Error('Registro ausente');
       await new Promise((resolve, reject) => {
         const timer = setTimeout(() => reject(new Error('Atualização não ativada')), 20000);
         navigator.serviceWorker.addEventListener('controllerchange', () => { clearTimeout(timer); resolve(true) }, { once: true });
-        registration.update().catch(reject);
+          [...document.querySelectorAll('button')].find(button => button.textContent.includes('Atualizar agora')).click();
       });
     })()`)
     process.stdout.write('Atualização do service worker ativada no Chrome.\n')

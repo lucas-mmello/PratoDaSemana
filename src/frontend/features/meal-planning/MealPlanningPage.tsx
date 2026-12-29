@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { CalendarDays, Check, ChevronLeft, ChevronRight, Circle, Plus, SkipForward, Trash2 } from 'lucide-react'
 import type { MealCategoryDefinition, MealPlan, Recipe } from '@backend/models'
 import { mealCategoryService } from '@backend/services/meal-planning/mealCategoryService'
@@ -35,7 +35,13 @@ function formatRange(start: Date, end: Date): string {
 const weekdayNames = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo']
 
 export function MealPlanningPage() {
-  const [weekStart, setWeekStart] = useState(() => mondayOf(new Date()))
+  const location = useLocation()
+  const returnState = location.state as { planningDate?: string; notice?: string } | null
+  const [weekStart, setWeekStart] = useState(() => {
+    const value = returnState?.planningDate
+    const parsed = value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value + 'T12:00:00') : new Date()
+    return mondayOf(Number.isNaN(parsed.getTime()) ? new Date() : parsed)
+  })
   const [categories, setCategories] = useState<MealCategoryDefinition[]>([])
   const [recipes, setRecipes] = useState<Recipe[]>([])
   const [plans, setPlans] = useState<MealPlan[]>([])
@@ -49,7 +55,7 @@ export function MealPlanningPage() {
   const [recordServings, setRecordServings] = useState(1)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [notice, setNotice] = useState('')
+  const [notice, setNotice] = useState(returnState?.notice ?? '')
 
   const weekDays = useMemo(() => Array.from({ length: 7 }, (_, index) => addDays(weekStart, index)), [weekStart])
   const weekEnd = weekDays[6]
@@ -135,6 +141,8 @@ export function MealPlanningPage() {
 
     {notice && <div className="meal-planning-notice" role="status"><Check size={16} />{notice}</div>}
     {error && <div className="recipe-form-error" role="alert">{error}<button type="button" onClick={() => { setLoading(true); void refresh() }}>Tentar novamente</button></div>}
+    {!loading && !error && recipes.length === 0 && <div className="planning-setup-hint"><span>Seu catálogo de receitas está vazio. Crie uma receita agora ou diretamente em uma refeição.</span><Link className="meal-create-recipe-link" to="/receitas/nova"><Plus size={14} /> Criar receita</Link></div>}
+    {!loading && !error && categories.length === 0 && <div className="planning-setup-hint"><span>Cadastre uma categoria para planejar refeições.</span><Link className="meal-create-recipe-link" to="/configuracoes">Abrir configurações</Link></div>}
     {loading ? <div className="meal-planning-loading" role="status">Carregando sua semana…</div> : <div className="meal-week-list">
       {weekDays.map((date, index) => {
         const key = dateKey(date)
@@ -152,7 +160,7 @@ export function MealPlanningPage() {
             return <section className="meal-occurrence-card" key={plan.id}>
               <div className="meal-occurrence-heading"><span className="meal-category-icon"><MealCategoryIcon name={categories.find((category) => category.id === plan.categoryId)?.iconKey ?? 'utensils'} size={16} /></span><div><h3>{plan.label || plan.categoryName}{plan.occurrence > 1 && <small> · {plan.occurrence}ª</small>}</h3><span className={`meal-status status-${plan.status}`}><Circle size={8} fill="currentColor" />{statusLabel}{plan.origin === 'unplanned' ? ' · Fora do plano' : ''}</span></div></div>
               {plan.items.length ? <ul className="meal-recipe-list">{plan.items.map((item) => <li key={item.recipeId}><span>{item.recipeName}<small>{item.servings} {item.servings === 1 ? 'porção' : 'porções'}</small></span>{plan.status === 'planned' && <button type="button" aria-label={`Remover ${item.recipeName}`} onClick={() => void runAction(() => mealPlanService.removeRecipe(plan.id, item.recipeId), 'Receita removida da refeição.')}><Trash2 size={14} /></button>}</li>)}</ul> : <p className="meal-no-recipes">Ainda sem receitas nesta refeição.</p>}
-              {plan.status === 'planned' && <div className="meal-occurrence-actions">{candidates.length > 0 && <label className="meal-recipe-select"><Plus size={14} /><select aria-label="Adicionar receita à refeição" value="" onChange={(event) => { if (event.target.value) void runAction(() => mealPlanService.addRecipe(plan.id, event.target.value), 'Receita adicionada à refeição.') }}><option value="">Adicionar receita…</option>{candidates.map((recipe) => <option key={recipe.id} value={recipe.id}>{recipe.name}</option>)}</select></label>}<button type="button" className="meal-complete-button" disabled={!plan.items.length} onClick={() => void runAction(() => mealPlanService.markCompleted(plan.id), 'Refeição marcada como realizada.') }><Check size={14} /> Realizada</button><button type="button" className="meal-skip-button" onClick={() => { if (window.confirm('Marcar esta refeição como pulada?')) void runAction(() => mealPlanService.markSkipped(plan.id), 'Refeição marcada como pulada.') }}><SkipForward size={14} /> Pular</button></div>}
+              {plan.status === 'planned' && <div className="meal-occurrence-actions">{candidates.length > 0 && <label className="meal-recipe-select"><Plus size={14} /><select aria-label="Adicionar receita à refeição" value="" onChange={(event) => { if (event.target.value) void runAction(() => mealPlanService.addRecipe(plan.id, event.target.value), 'Receita adicionada à refeição.') }}><option value="">Adicionar receita…</option>{candidates.map((recipe) => <option key={recipe.id} value={recipe.id}>{recipe.name}</option>)}</select></label>}<Link className="meal-create-recipe-link" to={`/receitas/nova?planId=${encodeURIComponent(plan.id)}`} state={{ planningDate: plan.date }}><Plus size={14} /> Criar receita</Link><button type="button" className="meal-complete-button" disabled={!plan.items.length} onClick={() => void runAction(() => mealPlanService.markCompleted(plan.id), 'Refeição marcada como realizada.') }><Check size={14} /> Realizada</button><button type="button" className="meal-skip-button" onClick={() => { if (window.confirm('Marcar esta refeição como pulada?')) void runAction(() => mealPlanService.markSkipped(plan.id), 'Refeição marcada como pulada.') }}><SkipForward size={14} /> Pular</button></div>}
               {plan.status === 'completed' && plan.actualItems && <div className="meal-actual-records"><p className="meal-completed-note">Histórico salvo. Ajuste as porções e quantidades realmente consumidas:</p>{plan.actualItems.map((actualItem, itemIndex) => <form className="meal-actual-form" key={`${actualItem.recipeId ?? actualItem.recipeName}-${itemIndex}`} onSubmit={(event) => void saveActualRecipe(event, plan, itemIndex)}><div className="meal-actual-heading"><strong>{actualItem.recipeName}</strong><label>Porções consumidas<input aria-label={`Porções consumidas de ${actualItem.recipeName}`} name="servings" type="number" min="1" max="100" step="1" defaultValue={actualItem.servings} required /></label></div>{actualItem.ingredientSnapshot.length ? <div className="meal-actual-ingredients">{actualItem.ingredientSnapshot.map((ingredient, ingredientIndex) => <label key={`${ingredient.ingredientId ?? ingredient.normalizedName}-${ingredientIndex}`}><span>{ingredient.ingredientName}{ingredient.unit ? ` (${ingredient.unit})` : ''}</span><input aria-label={`Quantidade consumida de ${ingredient.ingredientName}`} name={`ingredient-${ingredientIndex}`} type="number" min="0" step="any" defaultValue={ingredient.quantity ?? ''} placeholder="Não registrado" /></label>)}</div> : <p className="meal-no-recipes">Esta receita não tem quantidades de ingredientes para ajustar.</p>}<button className="meal-save-actual" type="submit"><Check size={13} /> Salvar consumo</button></form>)}</div>}
             </section>
           })}</div>}

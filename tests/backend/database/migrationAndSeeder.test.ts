@@ -7,6 +7,8 @@ import { DatabaseSeeder } from '@backend/database/seeders/DatabaseSeeder'
 import { DEFAULT_MEAL_CATEGORIES } from '@backend/services/meal-planning/defaultCategories'
 import { collectSchemaChanges } from '@backend/database/migrations/collectSchemaChanges'
 import type { TableSchemaMigration } from '@backend/database/migrations/TableSchemaMigration'
+import { DEFAULT_INGREDIENT_CATALOG } from '@backend/data/defaultIngredientCatalog'
+import { BRAZILIAN_INGREDIENT_CATALOG } from '@backend/data/brazilianIngredientCatalog'
 
 const databaseNames: string[] = []
 
@@ -80,7 +82,7 @@ describe('migration schema actions', () => {
     const shoppingItem = await current.table('shoppingItems').get('shopping-1')
 
     expect(current.verno).toBe(2)
-    expect(ingredients).toHaveLength(1)
+    expect(ingredients).toHaveLength(DEFAULT_INGREDIENT_CATALOG.length + BRAZILIAN_INGREDIENT_CATALOG.length + 1)
     expect(recipe?.ingredients[0].ingredientId).toBe('ingredient-a')
     expect(recipe).not.toHaveProperty('imageBlob')
     expect(image?.mimeType).toBe('image/png')
@@ -106,6 +108,12 @@ describe('migration schema actions', () => {
       'ingredients', 'recipes', 'recipeImages', 'mealCategories', 'mealPlans', 'pantryItems', 'shoppingLists', 'shoppingItems', 'preferences'
     ]))
     expect(await database.table('recipes').count()).toBe(0)
+    expect(await database.table('ingredients').count()).toBe(DEFAULT_INGREDIENT_CATALOG.length + BRAZILIAN_INGREDIENT_CATALOG.length)
+    expect(DEFAULT_INGREDIENT_CATALOG.length).toBeGreaterThan(200)
+    const [id] = DEFAULT_INGREDIENT_CATALOG[0]
+    await database.table('ingredients').delete(id)
+    await new DatabaseSeeder(database as PratoDatabase).run()
+    expect(await database.table('ingredients').get(id)).toBeUndefined()
     database.close()
   })
 })

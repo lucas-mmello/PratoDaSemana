@@ -8,9 +8,10 @@ import '@frontend/accessibility.css'
 import '@frontend/readability.css'
 import '@frontend/whatsapp.css'
 import { DatabaseBootstrap } from '@frontend/app/DatabaseBootstrap'
+import { PwaUpdateProvider } from '@frontend/app/PwaUpdateProvider'
 
 const rootElement = document.getElementById('root')
 if (!rootElement) throw new Error('Elemento raiz do app não foi encontrado.')
 const root = ReactDOM.createRoot(rootElement)
 
-root.render(<DatabaseBootstrap><React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode></DatabaseBootstrap>)
+root.render(<PwaUpdateProvider><DatabaseBootstrap><React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode></DatabaseBootstrap></PwaUpdateProvider>)

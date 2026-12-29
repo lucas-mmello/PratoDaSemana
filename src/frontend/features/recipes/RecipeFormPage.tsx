@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowLeft, Plus, Save, Trash2 } from 'lucide-react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import type { Ingredient, RecipeIngredient, RecipeStep } from '@backend/models'
 import { RecipeImagePicker } from './components/RecipeImagePicker'
 import { RecipeImageError, type OptimizedRecipeImage } from '@backend/services/recipes/recipeImageService'
@@ -10,6 +10,7 @@ import { ingredientService } from '@backend/services/ingredients/ingredientServi
 import { preferenceService } from '@backend/services/settings/preferenceService'
 import type { RecipeDraft } from '@backend/services/recipes/recipeService'
 import { AccessibleDialog } from '../shared/components/AccessibleDialog'
+import { mealPlanService } from '@backend/services/meal-planning/mealPlanService'
 
 interface IngredientDraft { ingredientId?: string; ingredientName: string; brand?: string; quantity: string; unit: string; note: string }
 const emptyIngredient = (): IngredientDraft => ({ ingredientName: '', quantity: '', unit: '', note: '' })
@@ -19,6 +20,10 @@ export function RecipeFormPage() {
   const { id } = useParams()
   const editing = Boolean(id)
   const navigate = useNavigate()
+  const location = useLocation()
+  const [searchParams] = useSearchParams()
+  const planId = !editing ? searchParams.get('planId') : null
+  const planningDate = (location.state as { planningDate?: string } | null)?.planningDate
   const [loading, setLoading] = useState(editing)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -113,7 +118,18 @@ export function RecipeFormPage() {
         const behavior = dates.length ? await preferenceService.getPlannedRecipeEditBehavior() : 'keep-snapshot'
         if (dates.length && behavior === 'ask') { setPendingSave({ draft, dates }); return }
         await recipeController.saveWithFutureChoice(draft, imageUpdate, behavior === 'update-future')
-      } else await recipeController.save(draft, imageUpdate)
+      } else {
+        const saved = await recipeController.save(draft, imageUpdate)
+        if (planId) {
+          try {
+            await mealPlanService.addRecipe(planId, saved.id)
+            navigate('/planejamento', { state: { planningDate, notice: 'Receita criada e adicionada à refeição.' } })
+          } catch {
+            navigate('/planejamento', { state: { planningDate, notice: 'Receita salva. Não foi possível adicioná-la à refeição original.' } })
+          }
+          return
+        }
+      }
       navigate('/receitas')
     } catch (cause) {
       setError(cause instanceof RecipeImageError ? cause.message : cause instanceof Error ? cause.message : 'Não foi possível salvar. Tente novamente.')
@@ -137,7 +153,7 @@ export function RecipeFormPage() {
   if (loading) return <PageLoadingSkeleton />
 
   return <section className="recipe-form-page">
-    <Link className="recipe-back-link" to="/receitas"><ArrowLeft size={16} /> Voltar às receitas</Link>
+    <Link className="recipe-back-link" to={planId ? '/planejamento' : '/receitas'} state={planId ? { planningDate } : undefined}><ArrowLeft size={16} /> {planId ? 'Voltar ao planejamento' : 'Voltar às receitas'}</Link>
     <header className="recipe-form-heading"><div className="eyebrow"><span className="eyebrow-line" />SEU REPERTÓRIO</div><h1>{editing ? 'Editar receita' : 'Nova receita'}<em>.</em></h1><p>Guarde os ingredientes e o modo de preparo para encontrar depois.</p></header>
     {error && <div className="recipe-form-error" role="alert">{error}</div>}
     {pendingSave && <AccessibleDialog titleId="future-choice-title" onClose={() => { if (!saving) setPendingSave(null) }}><h2 id="future-choice-title">Atualizar refeições futuras?</h2><p>Esta receita está em {pendingSave.dates.length} refeição(ões) futura(s) planejada(s). Escolha se os ingredientes e porções dessas refeições devem acompanhar a edição.</p><p className="choice-dates">{pendingSave.dates.map((date) => date.split('-').reverse().join('/')).join(' · ')}</p><div className="choice-actions"><button type="button" onClick={() => setPendingSave(null)}>Cancelar</button><button type="button" disabled={saving} onClick={() => void confirmFutureUpdate(false)}>Manter planejamento</button><button type="button" className="button-primary" disabled={saving} onClick={() => void confirmFutureUpdate(true)}>Atualizar futuras</button></div></AccessibleDialog>}
@@ -148,7 +164,7 @@ export function RecipeFormPage() {
 
       <section className="recipe-form-section"><div className="recipe-form-section-heading"><div><h2>Modo de preparo</h2><p>Organize as etapas na ordem em que serão feitas.</p></div><button type="button" className="recipe-add-row" onClick={() => setSteps((current) => [...current, { order: current.length + 1, instruction: '' }])}><Plus size={15} /> Adicionar etapa</button></div><div className="recipe-step-list">{steps.map((step, index) => <label className="recipe-step-row" key={index}><span className="recipe-step-number">{index + 1}</span><textarea rows={2} value={step.instruction} onChange={(event) => updateStep(index, event.target.value)} placeholder="Descreva esta etapa…" aria-label={`Etapa ${index + 1}`} /><button type="button" className="recipe-remove-row" aria-label={`Remover etapa ${index + 1}`} onClick={() => setSteps((current) => current.filter((_, stepIndex) => stepIndex !== index))}><Trash2 size={16} /></button></label>)}</div></section>
 
-      <footer className="recipe-form-actions"><Link className="recipe-cancel-button" to="/receitas">Cancelar</Link><button type="submit" className="button-primary" disabled={saving}>{saving ? 'Salvando…' : <><Save size={16} /> Salvar receita</>}</button></footer>
+      <footer className="recipe-form-actions"><Link className="recipe-cancel-button" to={planId ? '/planejamento' : '/receitas'} state={planId ? { planningDate } : undefined}>Cancelar</Link><button type="submit" className="button-primary" disabled={saving}>{saving ? 'Salvando…' : planId ? 'Salvar e adicionar à refeição' : <><Save size={16} /> Salvar receita</>}</button></footer>
     </form>
   </section>
 }

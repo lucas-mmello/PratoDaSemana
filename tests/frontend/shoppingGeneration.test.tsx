@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 const api = vi.hoisted(() => ({ lists: vi.fn(), items: vi.fn(), preview: vi.fn(), apply: vi.fn() }))
 vi.mock('@backend/services/shopping/shoppingService', () => ({ shoppingService: { lists: api.lists, items: api.items } }))
 vi.mock('@backend/services/shopping/shoppingGenerationService', () => ({ shoppingGenerationService: { preview: api.preview, apply: api.apply } }))
+vi.mock('@backend/services/ingredients/ingredientService', () => ({ ingredientService: { list: async () => [] } }))
 import { ShoppingPage } from '@frontend/features/shopping/ShoppingPage'
 
 describe('shopping generation review', () => {
