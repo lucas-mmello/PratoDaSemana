@@ -12,11 +12,11 @@ Abra o endereço publicado e teste uma rota direta, como `/receitas/nova`. Atual
 
 Ao abrir o app, uma tela com a marca aparece enquanto a interface e os dados locais são preparados. Ela é exibida também em uma aba e desaparece assim que o banco e os dados iniciais estiverem prontos. O sistema operacional pode mostrar sua própria tela de abertura antes dessa etapa. A animação respeita a preferência de movimento reduzido.
 
-- No Android, abra o site no Chrome e procure **Instalar app** em Configurações ou no menu do navegador.
-- No iPhone ou iPad, abra no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
-- No computador, o site funciona em uma aba. Navegadores compatíveis também oferecem instalação no menu.
+- Em **Configurações**, selecione **Instalar aplicativo**. Quando disponível, o navegador apresenta sua confirmação nativa.
+- Se a instalação direta estiver indisponível, o app mostra uma orientação para procurar a instalação na barra de endereços ou no menu do navegador. Também permite copiar o endereço para abrir em outro navegador compatível.
+- No computador, o site funciona em uma aba. No celular, a opção pode aparecer como **Adicionar à tela inicial**, conforme o navegador.
 
-O navegador decide quando disponibilizar o botão de instalação. Veja [instalação de PWA](https://web.dev/learn/pwa/installation) e [Web Apps no WebKit](https://webkit.org/blog/17333/).
+O navegador decide quando disponibilizar a confirmação nativa. O botão do app permanece visível fora do modo instalado, mas não pode forçar a instalação nem abrir o menu interno do navegador. Se a cópia automática não estiver disponível, o endereço pode ser selecionado manualmente. Veja [instalação de PWA](https://web.dev/learn/pwa/installation) e [Web Apps no WebKit](https://webkit.org/blog/17333/).
 
 ## Dados e uso offline
 
