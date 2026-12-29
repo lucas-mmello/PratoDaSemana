@@ -36,6 +36,7 @@ npm run build
 - Criação de banco v2, migração v1→v2, consolidação de ingredientes duplicados, preservação de imagem e remapeamento de referências.
 - Idempotência dos seeders de categorias e preferências.
 - Instalação idempotente do catálogo inicial e preservação de dados existentes.
+- Aplicação de lotes incrementais, sinônimos regionais, versões puladas e rollback em falhas.
 - Verificação manual da PWA, estado offline e confirmação de atualização nas configurações.
 - Fluxos de cadastro de ingredientes, criação de ocorrências e refeições realizadas fora do plano, despensa e listas de compras.
 - Geração/registro de migrations sem colisão de timestamp.

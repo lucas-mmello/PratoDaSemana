@@ -32,7 +32,7 @@ Informe nome, porções, ingredientes e etapas. A foto é opcional; escolha JPG,
 
 ![Catálogo de ingredientes](imagens/ingredientes.png)
 
-O catálogo já inclui ingredientes genéricos. Busque por nome, marca ou sinônimo e use **Mostrar mais ingredientes** para navegar. Cadastre itens próprios quando precisar de outra marca ou nome. Ao criar uma receita, selecione uma sugestão para vincular o ingrediente.
+O catálogo inclui ingredientes genéricos e opções brasileiras, como jiló, açaí, polvilho e queijo coalho. Busque por nome, marca ou sinônimo e use **Mostrar mais ingredientes** para navegar. Novos lotes são adicionados automaticamente sem substituir seus cadastros. Ao criar uma receita, selecione uma sugestão para vincular o ingrediente.
 
 ## 4. Semana e histórico
 

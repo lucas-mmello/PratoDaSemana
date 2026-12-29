@@ -26,7 +26,8 @@ O painel reúne refeições planejadas e realizadas, aderência, porções e rec
 
 - Cadastro de receitas com ingredientes, etapas e fotos otimizadas.
 - Planejamento por data e categoria, registro do consumo e histórico.
-- Catálogo inicial com 256 ingredientes genéricos, disponível offline, com marcas e sinônimos personalizáveis.
+- Catálogo local com 371 ingredientes genéricos, incluindo 115 opções brasileiras e regionais. Marcas e sinônimos podem ser personalizados.
+- Expansão incremental do catálogo em instalações existentes, com preservação dos cadastros locais.
 - Criação de receitas diretamente a partir de uma refeição planejada.
 - Despensa com consolidação de quantidades e listas de compras por período.
 - Backup e restauração ZIP com revisão de conflitos.

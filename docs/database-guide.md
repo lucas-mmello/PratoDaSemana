@@ -110,7 +110,7 @@ Seeder insere dados padrão necessários ao funcionamento inicial, depois que as
 - [DatabaseSeeder.ts](../src/backend/database/seeders/DatabaseSeeder.ts) executa os seeders em sequência.
 - `DefaultMealCategoriesSeeder` garante categorias padrão sem duplicar categoria existente por ID ou nome normalizado.
 - `DefaultPreferencesSeeder` insere `plannedRecipeEditBehavior = 'ask'` somente se a pessoa ainda não tiver preferência salva.
-- `DefaultIngredientCatalogSeeder` instala 256 ingredientes genéricos na primeira execução. Preserva nomes e marcas existentes e registra `defaultIngredientCatalogVersion` em `preferences`. A marca impede que itens removidos sejam recriados a cada abertura.
+- `DefaultIngredientCatalogSeeder` instala os lotes posteriores à versão registrada em `defaultIngredientCatalogVersion` nas preferências. Preserva cadastros existentes por ID ou nome normalizado e marca. Lotes antigos não são reaplicados, inclusive após remoções. Inserções e avanço da versão ocorrem na mesma transação. Veja [como ampliar o catálogo](../scripts/data/README.md).
 - `whatsappContacts` é gravada sob demanda ao cadastrar um contato. Usa a tabela `preferences` existente, sem migration adicional ou dados pessoais no seeder.
 
 Seeders devem ser idempotentes: rodar mais de uma vez produz o mesmo estado efetivo. Verifique existência por uma chave estável, use transação se houver várias operações que precisam ocorrer juntas e não use IDs aleatórios para valores que devem continuar sendo os mesmos em todas as inicializações.

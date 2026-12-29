@@ -1,7 +1,9 @@
 """Generate the offline catalog from a USDA SR Legacy CSV archive.
 
 Usage: python scripts/generate-ingredient-catalog.py path/to/archive.zip
+       python scripts/generate-ingredient-catalog.py archive.zip --terms terms.txt --output src/backend/data/ingredientCatalogV2.ts
 """
+import argparse
 import csv
 import io
 import json
@@ -12,7 +14,12 @@ import zipfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-with zipfile.ZipFile(sys.argv[1]) as archive:
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("archive")
+parser.add_argument("--terms", type=Path, default=root / "scripts/data/ingredient-terms.txt")
+parser.add_argument("--output", type=Path, default=root / "src/backend/data/defaultIngredientCatalog.ts")
+args = parser.parse_args()
+with zipfile.ZipFile(args.archive) as archive:
     filename = next(name for name in archive.namelist() if name.endswith("/food.csv"))
     with archive.open(filename) as stream:
         foods = list(csv.DictReader(io.TextIOWrapper(stream, encoding="utf-8-sig")))
@@ -20,7 +27,7 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
 entries = []
 missing = []
 category = ""
-for line in (root / "scripts/data/ingredient-terms.txt").read_text(encoding="utf-8").splitlines():
+for line in args.terms.read_text(encoding="utf-8").splitlines():
     if line.startswith("# "):
         category = line[2:]
         continue
@@ -44,7 +51,7 @@ if missing:
     sys.exit(1)
 if len({entry[0] for entry in entries}) != len(entries):
     raise SystemExit("Nomes duplicados")
-output = root / "src/backend/data/defaultIngredientCatalog.ts"
+output = args.output
 output.parent.mkdir(parents=True, exist_ok=True)
 rows = ",\n".join("  " + json.dumps(entry, ensure_ascii=False) for entry in entries)
 output.write_text(

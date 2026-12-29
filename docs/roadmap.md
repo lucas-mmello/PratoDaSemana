@@ -75,6 +75,8 @@
 
 ## Catálogo inicial e navegação
 
+- [x] Ampliar o catálogo com 115 ingredientes brasileiros e aplicar o lote incrementalmente.
+
 - [x] Instalar catálogo local de 256 ingredientes genéricos sem duplicar cadastros existentes.
 - [x] Criar receita diretamente de uma refeição planejada e retornar à semana.
 - [x] Ajustar o botão do painel para exibir o texto completo em telas pequenas.

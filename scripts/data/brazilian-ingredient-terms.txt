@@ -1,0 +1,121 @@
+# Hortaliças e raízes
+Jiló
+Maxixe
+Taioba
+Ora-pro-nóbis
+Abóbora cabotiá
+Abóbora moranga
+Batata-baroa|Mandioquinha-salsa;Mandioquinha
+Inhame
+Cará
+Agrião
+Almeirão
+Jambu
+Vinagreira
+Caruru (folha)
+Alface crespa
+Alface roxa
+Escarola
+Bredo
+Pepino japonês
+Pimenta-de-cheiro
+Pimenta biquinho
+# Frutas
+Açaí
+Cupuaçu
+Jabuticaba
+Cajá|Taperebá
+Pitanga
+Umbu
+Mangaba
+Pequi
+Cagaita
+Buriti
+Araticum
+Murici
+Seriguela
+Pitomba
+Araçá
+Cambuci
+Cambuí
+Graviola
+Araçá-boi
+Carambola
+Abiu
+Jatobá (polpa)
+Jenipapo
+Licuri
+# Farinhas e grãos
+Polvilho doce|Fécula de mandioca
+Polvilho azedo
+Farinha de mandioca
+Farinha de mandioca torrada
+Farinha de tapioca
+Goma de tapioca hidratada
+Farinha de puba
+Flocão de milho
+Farinha de milho biju
+Arroz vermelho
+Arroz negro
+Feijão carioca
+Feijão-de-corda
+Feijão jalo
+Feijão branco cozido
+Canjiquinha de milho|Quirera de milho
+# Mercearia e temperos
+Rapadura
+Melado de cana
+Açúcar demerara
+Erva-mate
+Chimarrão (erva-mate)
+Urucum em pó
+Colorau
+Pimenta-rosa
+Pimenta-malagueta
+Pimenta dedo-de-moça
+Alho triturado
+Tucupi
+Molho de pimenta
+Óleo de dendê
+Castanha de baru
+Castanha de caju triturada
+Coco ralado
+Leite de coco
+Coco seco
+# Laticínios e proteínas
+Requeijão cremoso
+Queijo minas frescal
+Queijo minas padrão
+Queijo coalho
+Queijo meia-cura
+Coalhada natural
+Manteiga de garrafa
+Carne-seca
+Carne de sol
+Charque
+Paio
+Linguiça calabresa
+Frango desfiado
+Peixe pirarucu
+Peixe tambaqui
+Peixe pescada
+Sururu
+Fava seca
+# Preparações e derivados
+Farofa de mandioca
+Farofa pronta
+Angu de milho
+Canjica branca cozida
+Canjica amarela cozida
+Pão de queijo
+Beiju
+Pamonha
+Curau de milho
+Paçoca de amendoim
+Doce de leite
+Goiabada
+Banha de porco
+Queijo ralado
+Polpa de maracujá
+Polpa de acerola
+Acerola

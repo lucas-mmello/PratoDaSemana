@@ -2,7 +2,7 @@
 
 Este documento descreve o esquema Dexie/IndexedDB atual e recomendações que ainda dependem de validação do produto.
 
-O catálogo inicial contém 256 ingredientes genéricos. Seus IDs são UUID v5 estáveis e seus registros seguem o mesmo modelo dos ingredientes cadastrados pela pessoa. A preferência `defaultIngredientCatalogVersion` controla a instalação inicial. Veja [ADR-023](decisions.md).
+O catálogo contém 371 ingredientes genéricos em dois lotes, incluindo 115 opções brasileiras e regionais. Seus IDs são UUID v5 estáveis e seus registros seguem o mesmo modelo dos ingredientes cadastrados pela pessoa. A preferência `defaultIngredientCatalogVersion` controla a aplicação incremental. Veja [ADR-025](decisions.md).
 
 ## Identificadores
 

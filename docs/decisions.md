@@ -144,7 +144,7 @@
 
 - O catálogo contém 256 nomes genéricos selecionados em português, com referências a registros do USDA FoodData Central SR Legacy, disponibilizados em domínio público.
 - Os nomes são uma seleção editorial para uso culinário. O app não importa marcas, valores nutricionais ou alegações de equivalência nutricional.
-- O seeder instala o catálogo uma vez, preserva identidades existentes por nome e marca e registra a versão em `preferences`. O catálogo funciona offline e pode receber cadastros próprios.
+- O seeder instala cada lote uma vez, preserva identidades existentes por nome e marca e registra a versão em `preferences`. O catálogo funciona offline e pode receber cadastros próprios.
 - A lista e o gerador estão em [ingredient-terms.txt](../scripts/data/ingredient-terms.txt) e [generate-ingredient-catalog.py](../scripts/generate-ingredient-catalog.py). A fonte está em [FoodData Central](https://fdc.nal.usda.gov/download-datasets/).
 - Criar uma receita a partir de uma refeição planejada retorna à semana original e tenta adicioná-la à refeição.
 
@@ -153,6 +153,18 @@
 - A publicação disponibiliza os mesmos arquivos para a web e a PWA instalada. O service worker prepara a nova versão e aguarda a confirmação para ativá-la.
 - O aplicativo instalado apresenta um aviso quando há atualização pronta. As configurações permitem verificar e aplicar manualmente. A verificação ocorre também na abertura e no retorno da conexão.
 - A aplicação recarrega a interface e preserva o IndexedDB. A pessoa deve salvar formulários antes de atualizar.
+
+### ADR-025 — Atualização incremental do catálogo
+
+- O catálogo é dividido em lotes sequenciais imutáveis. A versão aplicada fica nas preferências locais.
+- Apenas lotes novos são processados. IDs existentes e identidades por nome normalizado e marca são preservados. Produtos com marca permanecem distintos dos genéricos.
+- A transação grava novos ingredientes e a versão juntos. A atualização nunca apaga ou sobrescreve registros da pessoa. Lotes antigos não são repetidos.
+
+### ADR-026 — Lote editorial brasileiro
+
+- O segundo lote inclui 115 ingredientes e preparações genéricas de uso no Brasil, selecionados editorialmente. Não contém marcas, valores nutricionais ou identificadores externos inventados.
+- Nomes regionais equivalentes selecionados são registrados como sinônimos. O seeder preserva um cadastro existente quando o nome ou sinônimo coincide sem marca.
+- A seleção consultou referências de contexto da [Embrapa](https://www.embrapa.br/web/hortalicas/hortalica-nao-e-so-salada/hortalicas-frutos-imaturos) e do [Ministério do Meio Ambiente](https://www.gov.br/icmbio/pt-br/centrais-de-conteudo/catalago-de-produtos-da-sociobiodiversidade-do-brasil-pdf/@@download/file). Não são importados dados nutricionais ou textos dessas fontes.
 
 ## Decisões pendentes
 
