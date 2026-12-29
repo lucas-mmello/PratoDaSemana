@@ -44,8 +44,12 @@ try {
     const { mealPlanService } = await import('/src/backend/services/meal-planning/mealPlanService.ts');
     const { pantryService } = await import('/src/backend/services/pantry/pantryService.ts');
     const { shoppingService } = await import('/src/backend/services/shopping/shoppingService.ts');
-    const arroz = await ingredientService.create({ name: 'Arroz', category: 'Grãos' });
-    const abobora = await ingredientService.create({ name: 'Abóbora', category: 'Legumes' });
+    const getIngredient = async (name, category) => {
+      const matches = await ingredientService.findByNameOrAlias(name);
+      return matches.find(item => !item.brand) ?? await ingredientService.create({ name, category });
+    };
+    const arroz = await getIngredient('Arroz branco', 'Grãos');
+    const abobora = await getIngredient('Abóbora cabotiá', 'Verduras e legumes');
     const ingredient = (i, quantity, unit) => ({ ingredientId: i.id, ingredientName: i.name, normalizedName: i.normalizedName, normalizedBrand: '', quantity, unit });
     const a = await recipeService.save({ name: 'Arroz com legumes', description: 'Arroz soltinho para o almoço.', servings: 4, prepTimeMinutes: 30, ingredients: [ingredient(arroz, 300, 'g'), ingredient(abobora, 200, 'g')], steps: [{ order: 1, instruction: 'Refogue os legumes e cozinhe com o arroz.' }] });
     const b = await recipeService.save({ name: 'Sopa de abóbora', description: 'Sopa cremosa para o jantar.', servings: 2, ingredients: [ingredient(abobora, 500, 'g')], steps: [{ order: 1, instruction: 'Cozinhe e bata a abóbora.' }] });
@@ -87,6 +91,16 @@ try {
     await navigate(path, title)
     const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })
     await writeFile(join(output, `${name}.png`), Buffer.from(shot.data, 'base64'))
+    if (name === 'ingredientes') {
+      await evaluate(`(() => {
+        const input = document.querySelector('[aria-label="Buscar ingredientes"]');
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, 'Hortaliças e raízes');
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      })()`)
+      await until(() => evaluate("Boolean([...document.querySelectorAll('.ingredient-card h2')].find(el => el.textContent === 'Jiló'))"), 'catálogo brasileiro')
+      const brazil = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })
+      await writeFile(join(output, 'ingredientes-brasileiros.png'), Buffer.from(brazil.data, 'base64'))
+    }
   }
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
   for (const [name, path, title] of [['celular-painel', '/', 'Seu painel'], ['celular-semana', '/planejamento', 'Planejamento'], ['celular-configuracoes', '/configuracoes', 'Configurações']]) {

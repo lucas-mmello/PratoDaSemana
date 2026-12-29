@@ -1,0 +1,68 @@
+1
+00:00:00,256 --> 00:00:02,773
+Organizar as refeições da semana parece simples,
+
+2
+00:00:02,944 --> 00:00:06,824
+até chegar a hora de reunir receitas, ingredientes e compras.
+
+3
+00:00:07,035 --> 00:00:10,278
+Ao testar essa ideia, percebi que cadastrar tudo do zero
+
+4
+00:00:10,363 --> 00:00:12,386
+poderia desanimar quem está começando.
+
+5
+00:00:12,659 --> 00:00:15,219
+Por isso, o Prato da Semana já traz um catálogo
+
+6
+00:00:15,262 --> 00:00:18,270
+com trezentos e setenta e um ingredientes e preparações,
+
+7
+00:00:18,419 --> 00:00:19,973
+incluindo opções brasileiras.
+
+8
+00:00:20,246 --> 00:00:23,318
+Você pode planejar refeições, organizar receitas
+
+9
+00:00:23,360 --> 00:00:24,619
+e acompanhar a despensa.
+
+10
+00:00:24,768 --> 00:00:26,902
+As listas de compras podem ser geradas
+
+11
+00:00:26,944 --> 00:00:28,239
+a partir do planejamento.
+
+12
+00:00:28,509 --> 00:00:30,984
+Também é possível preparar um cardápio ou uma lista
+
+13
+00:00:31,069 --> 00:00:34,525
+para compartilhar pelo WhatsApp, ou copiar a lista como texto.
+
+14
+00:00:34,781 --> 00:00:37,768
+O aplicativo funciona no navegador e pode ser instalado
+
+15
+00:00:37,811 --> 00:00:38,889
+como uma PWA.
+
+16
+00:00:39,114 --> 00:00:41,760
+Com os arquivos preparados, você também pode acessar
+
+17
+00:00:41,802 --> 00:00:43,383
+seus dados locais offline.
+
