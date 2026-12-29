@@ -30,7 +30,11 @@ O catálogo inclui 371 ingredientes e preparações genéricas, com 115 opções
 
 ### Apresentação em vídeo
 
-Assista à [demonstração narrada](docs/media/prato-da-semana-demo.mp4) para conhecer o painel, o catálogo brasileiro, o planejamento e o compartilhamento. O vídeo usa capturas do aplicativo com dados fictícios, narração por IA em português brasileiro e legendas.
+A demonstração apresenta o painel, o catálogo brasileiro, o planejamento e o compartilhamento. O vídeo usa capturas do aplicativo com dados fictícios, narração por IA em português brasileiro e legendas.
+
+https://github.com/user-attachments/assets/90e50730-944b-4d22-b21f-e32b12d0880d
+
+O [arquivo MP4](docs/media/prato-da-semana-demo.mp4) também está disponível no repositório.
 
 O [guia de produção](docs/apresentacao-video.md) explica como atualizar as capturas e renderizar o vídeo.
 
