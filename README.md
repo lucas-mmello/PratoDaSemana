@@ -22,6 +22,18 @@ O painel reúne refeições planejadas e realizadas, aderência, porções e rec
 
 [Abrir o manual ilustrado](docs/manual/README.md)
 
+### Catálogo brasileiro
+
+![Catálogo filtrado por hortaliças e raízes brasileiras e regionais](docs/manual/imagens/ingredientes-brasileiros.png)
+
+O catálogo inclui 371 ingredientes e preparações genéricas, com 115 opções brasileiras e regionais. A captura mostra a busca por categoria com dados de demonstração.
+
+### Apresentação em vídeo
+
+Assista à [demonstração narrada](docs/media/prato-da-semana-demo.mp4) para conhecer o painel, o catálogo brasileiro, o planejamento e o compartilhamento. O vídeo usa capturas do aplicativo com dados fictícios, narração por IA em português brasileiro e legendas.
+
+O [guia de produção](docs/apresentacao-video.md) explica como atualizar as capturas e renderizar o vídeo.
+
 ## Funcionalidades
 
 - Cadastro de receitas com ingredientes, etapas e fotos otimizadas.

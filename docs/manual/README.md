@@ -32,6 +32,8 @@ Informe nome, porções, ingredientes e etapas. A foto é opcional; escolha JPG,
 
 ![Catálogo de ingredientes](imagens/ingredientes.png)
 
+![Busca por hortaliças e raízes no catálogo brasileiro](imagens/ingredientes-brasileiros.png)
+
 O catálogo inclui ingredientes genéricos e opções brasileiras, como jiló, açaí, polvilho e queijo coalho. Busque por nome, marca ou sinônimo e use **Mostrar mais ingredientes** para navegar. Novos lotes são adicionados automaticamente sem substituir seus cadastros. Ao criar uma receita, selecione uma sugestão para vincular o ingrediente.
 
 ## 4. Semana e histórico

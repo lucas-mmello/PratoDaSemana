@@ -1,0 +1,148 @@
+{
+  "duration": 45,
+  "scenes": [
+    [
+      0,
+      "painel",
+      "Visão geral"
+    ],
+    [
+      7.035,
+      "catalogo",
+      "Catálogo de ingredientes"
+    ],
+    [
+      12.659,
+      "brasileiros",
+      "Ingredientes brasileiros"
+    ],
+    [
+      20.246,
+      "planejamento",
+      "Planejamento semanal"
+    ],
+    [
+      22.123,
+      "receitas",
+      "Receitas"
+    ],
+    [
+      23.36,
+      "despensa",
+      "Despensa"
+    ],
+    [
+      24.768,
+      "compras",
+      "Lista de compras"
+    ],
+    [
+      28.509,
+      "whatsapp",
+      "Compartilhamento"
+    ],
+    [
+      31.069,
+      "whatsapp-previa",
+      "Prévia para WhatsApp"
+    ],
+    [
+      32.733,
+      "compartilhar-compras",
+      "Copiar lista"
+    ],
+    [
+      34.781,
+      "celular",
+      "Web e celular"
+    ]
+  ],
+  "cues": [
+    {
+      "text": "Organizar as refeições da semana parece simples,",
+      "start": 0.256,
+      "end": 2.773
+    },
+    {
+      "text": "até chegar a hora de reunir receitas, ingredientes e compras.",
+      "start": 2.944,
+      "end": 6.824
+    },
+    {
+      "text": "Ao testar essa ideia, percebi que cadastrar tudo do zero",
+      "start": 7.035,
+      "end": 10.2776
+    },
+    {
+      "text": "poderia desanimar quem está começando.",
+      "start": 10.363,
+      "end": 12.386
+    },
+    {
+      "text": "Por isso, o Prato da Semana já traz um catálogo",
+      "start": 12.659,
+      "end": 15.219
+    },
+    {
+      "text": "com trezentos e setenta e um ingredientes e preparações,",
+      "start": 15.262,
+      "end": 18.27
+    },
+    {
+      "text": "incluindo opções brasileiras.",
+      "start": 18.419,
+      "end": 19.973
+    },
+    {
+      "text": "Você pode planejar refeições, organizar receitas",
+      "start": 20.246,
+      "end": 23.318
+    },
+    {
+      "text": "e acompanhar a despensa.",
+      "start": 23.36,
+      "end": 24.619
+    },
+    {
+      "text": "As listas de compras podem ser geradas",
+      "start": 24.768,
+      "end": 26.902
+    },
+    {
+      "text": "a partir do planejamento.",
+      "start": 26.944,
+      "end": 28.239
+    },
+    {
+      "text": "Também é possível preparar um cardápio ou uma lista",
+      "start": 28.509,
+      "end": 30.9839
+    },
+    {
+      "text": "para compartilhar pelo WhatsApp, ou copiar a lista como texto.",
+      "start": 31.069,
+      "end": 34.525
+    },
+    {
+      "text": "O aplicativo funciona no navegador e pode ser instalado",
+      "start": 34.781,
+      "end": 37.7679
+    },
+    {
+      "text": "como uma PWA.",
+      "start": 37.811,
+      "end": 38.889
+    },
+    {
+      "text": "Com os arquivos preparados, você também pode acessar",
+      "start": 39.114,
+      "end": 41.7596
+    },
+    {
+      "text": "seus dados locais offline.",
+      "start": 41.802,
+      "end": 43.383
+    }
+  ]
+}
+
