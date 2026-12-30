@@ -8,6 +8,8 @@ Aplicativo web para planejar refeições, organizar receitas e acompanhar a desp
 
 **Tecnologias** · React · TypeScript · Vite · Dexie · IndexedDB · Vitest · GitHub Actions · Vercel
 
+**Explore** · [Manual de uso ilustrado](docs/manual/README.md) · [Estudo de caso em PDF](docs/portfolio/prato-da-semana-apresentacao.pdf) · [Documentação técnica](#documentação)
+
 ## Visão do produto
 
 ![Dashboard com indicadores e gráficos de refeições](docs/manual/imagens/painel.png)
@@ -98,6 +100,9 @@ Os comandos de verificação da PWA e dos layouts usam Chrome instalado. Veja a 
 
 | Documento | Conteúdo |
 | --- | --- |
+| [Manual de uso ilustrado](docs/manual/README.md) | Orientações por tela, com capturas e exemplos |
+| [Estudo de caso em PDF](docs/portfolio/prato-da-semana-apresentacao.pdf) | Origem, funcionalidades, arquitetura e processo de desenvolvimento |
+| [Guia da apresentação](docs/portfolio/README.md) | Fonte e geração do PDF de portfólio |
 | [Histórico do projeto](docs/historico-projeto.md) | Entregas e decisões resumidas |
 | [Arquitetura](docs/architecture.md) | Camadas e fluxo de dados |
 | [Diagramas UML](docs/uml/README.md) | Casos de uso, classes e sequências |
